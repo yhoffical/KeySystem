@@ -144,6 +144,10 @@ body{height:auto;min-height:100%;flex-direction:column;justify-content:flex-star
 main{margin-top:auto;margin-bottom:auto}
 .notice,.wn,.maint,.adm,.rmodal{overflow-y:auto;-webkit-overflow-scrolling:touch}
 .notice>.card,.wn>.card,.maint>.card,.adm>.card,.rmodal>.card{margin:auto}
+/* iPhone Safari: give the hold circle an explicit size so the ring is centered */
+.hold{display:block;padding:0;width:132px;height:132px;margin:0 auto 20px;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+.hold svg{left:0;top:0;width:132px;height:132px}
+.hold span{display:block;position:relative;width:100%;text-align:center}
 .toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:#16132a;border:1px solid var(--line);padding:11px 18px;border-radius:12px;font-size:14px;transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:9}
 .toast.show{transform:translate(-50%,0)}
 .foot{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
@@ -165,7 +169,7 @@ main{margin-top:auto;margin-bottom:auto}
       <div class="ico"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
       <h2>Follow on TikTok</h2>
       <p class="sub">Open the profile, follow @yh_devx, then come back and wait for the timer to finish.</p>
-      <div class="ring" id="ring0" hidden><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="56"/><circle class="fg" cx="60" cy="60" r="56"/></svg><b>80</b></div>
+      <div class="ring" id="ring0" hidden><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="56"/><circle class="fg" cx="60" cy="60" r="56"/></svg><b>50</b></div>
       <button class="btn" id="open0">Open TikTok profile</button>
       <button class="btn ghost" id="next0" disabled>Continue</button>
     </section>
@@ -175,7 +179,7 @@ main{margin-top:auto;margin-bottom:auto}
       <div class="ico"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
       <h2>Like the video</h2>
       <p class="sub">Open the video, tap the like button, then return and wait for the timer to finish.</p>
-      <div class="ring" id="ring1" hidden><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="56"/><circle class="fg" cx="60" cy="60" r="56"/></svg><b>80</b></div>
+      <div class="ring" id="ring1" hidden><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="56"/><circle class="fg" cx="60" cy="60" r="56"/></svg><b>50</b></div>
       <button class="btn" id="open1">Open TikTok video</button>
       <button class="btn ghost" id="next1" disabled>Continue</button>
     </section>
@@ -292,7 +296,7 @@ main{margin-top:auto;margin-bottom:auto}
   var PROFILE="https://www.tiktok.com/@yh_devx";
   var VIDEO="https://vt.tiktok.com/ZSs6eG8Aq/";
   var API_URL="https://script.google.com/macros/s/AKfycbwpKKB9WPRemIOnbja-oUV3AtQPL5nUBAGzbzv9PzolGTAEGxzJ8qJ9MkXmJxS3q4Bs/exec";
-  var WAIT=80000, LIFE=24*60*60*1000, SK="yh_keysys_v2";
+  var WAIT=50000, LIFE=24*60*60*1000, SK="yh_keysys_v2";
   var $=function(s){return document.querySelector(s)};
   var S=load();
 
