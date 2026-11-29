@@ -264,9 +264,8 @@ main{margin-top:auto;margin-bottom:auto}
       <div id="shown" hidden>
         <h2>Key created</h2>
         <p class="sub">Choose a script, then copy the key and paste it into the script. Each key works for one account only</p>
-        <div class="tabs" id="tabs" role="tablist" aria-label="Script">
+        <div class="tabs two" id="tabs" role="tablist" aria-label="Script">
           <i id="tabind"></i>
-          <button role="tab" data-s="all">All</button>
           <button role="tab" data-s="pvp">ArabSpin PvP</button>
           <button role="tab" data-s="farm">AutoFarm</button>
         </div>
@@ -360,13 +359,13 @@ main{margin-top:auto;margin-bottom:auto}
 (function(){
   var PROFILE="https://www.tiktok.com/@yh_devx";
   var VIDEO="https://vt.tiktok.com/ZSs6eG8Aq/";
-  var API_URL="https://script.google.com/macros/s/AKfycbwrSmRR047OZVm6MR6RZsH1xNSwemuOegrtHji3TUiPtInL5jbSV7F898c6zYglX7eU/exec";
+  var API_URL="https://script.google.com/macros/s/AKfycbwrAlUzMnBxr6pBssQI-PPp63fFpQL64FO3gE5gIKyhxFLZaZFh2VHlbKhuUS_YHXzI/exec";
   var WAIT=50000, LIFE=24*60*60*1000, SK="yh_keysys_v2";
   var $=function(s){return document.querySelector(s)};
   var S=load();
 
   function load(){
-    try{var d=JSON.parse(localStorage.getItem(SK));if(d&&typeof d.step==="number"){if(d.key&&!d.keys){d.keys={all:d.key};d.sel="all"}return d}}catch(e){}
+    try{var d=JSON.parse(localStorage.getItem(SK));if(d&&typeof d.step==="number"){if(d.key&&!d.keys){d.keys={pvp:d.key};d.sel="pvp"}d.keys=d.keys||{};if(d.keys.all){if(!d.keys.pvp)d.keys.pvp=d.keys.all;delete d.keys.all}if(d.sel!=="pvp"&&d.sel!=="farm")d.sel="pvp";return d}}catch(e){}
     return {step:0,t:{},key:null};
   }
   function save(){try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}}
@@ -441,10 +440,10 @@ main{margin-top:auto;margin-bottom:auto}
   }
   $("#getkey").onclick=function(){go(4)};
   // Keys per script: All (every script), ArabSpin PvP (pvp) and AutoFarm (farm)
-  var ORDER=["all","pvp","farm"];
-  var NOTES={all:"One key that works for every script",pvp:"Key for ArabSpin PvP only",farm:"Key for AutoFarm only"};
+  var ORDER=["pvp","farm"];
+  var NOTES={pvp:"Key for ArabSpin PvP only",farm:"Key for AutoFarm only"};
   function drawTabs(){
-    var cur=S.sel||"all",i=Math.max(0,ORDER.indexOf(cur));
+    var cur=S.sel||"pvp",i=Math.max(0,ORDER.indexOf(cur));
     $("#tabind").style.transform="translateX("+(i*100)+"%)";
     document.querySelectorAll("#tabs button").forEach(function(b){
       b.classList.toggle("on",b.dataset.s===cur);
@@ -455,7 +454,7 @@ main{margin-top:auto;margin-bottom:auto}
   function makeKey(id,btn){
     if(creating||MAINT)return;
     if(!A){authFail("auth");return}
-    var prev=S.sel||"all";
+    var prev=S.sel||"pvp";
     creating=true;S.keys=S.keys||{};
     if(btn){btn.disabled=true;btn.textContent="Creating..."}
     else{S.sel=id;$("#keyout").textContent="Creating key..."}
@@ -480,11 +479,11 @@ main{margin-top:auto;margin-bottom:auto}
         drawTabs();
       });
   }
-  $("#create").onclick=function(){makeKey("all",$("#create"))};
+  $("#create").onclick=function(){makeKey("pvp",$("#create"))};
   document.querySelectorAll("#tabs button").forEach(function(b){
     b.onclick=function(){
       var id=b.dataset.s;S.keys=S.keys||{};
-      if(id===(S.sel||"all")&&S.key&&S.key.exp>Date.now())return;
+      if(id===(S.sel||"pvp")&&S.key&&S.key.exp>Date.now())return;
       var k=S.keys[id];
       if(k&&k.exp>Date.now()){S.sel=id;S.key=k;save();renderKey();tickKey();return}
       makeKey(id,null);
@@ -502,7 +501,7 @@ main{margin-top:auto;margin-bottom:auto}
     if(S.step!==4||!S.key)return;
     var ms=S.key.exp-Date.now();
     if(ms<=0){
-      var ks=S.keys||{},nxt=null;delete ks[S.sel||"all"];
+      var ks=S.keys||{},nxt=null;delete ks[S.sel||"pvp"];
       for(var id in ks){if(ks[id].exp>Date.now()){nxt=id;break}}
       if(nxt){S.keys=ks;S.sel=nxt;S.key=ks[nxt];save();renderKey();toast("That key expired");return}
       S={step:0,t:{},key:null};save();render();toast("Key expired. Create a new one.");return;
