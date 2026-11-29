@@ -164,6 +164,7 @@ main{margin-top:auto;margin-bottom:auto}
 .aerr{min-height:18px;color:#ff5c7c;font-size:13px;margin:-2px 0 12px}
 .code6{display:block;width:100%;margin:0 0 12px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px calc(14px + .5em);color:var(--tx);font:700 28px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5em;text-align:center;outline:0;transition:border-color .3s,box-shadow .3s}
 .code6:focus{border-color:var(--cy);box-shadow:0 0 18px rgba(37,244,238,.22)}
+.vshow{font-size:34px;font-weight:700;letter-spacing:.35em;padding-left:calc(14px + .35em);text-align:center}
 .ubar{display:flex;align-items:center;justify-content:center;gap:10px;margin:-6px 0 14px;font-size:12px;color:var(--mut)}
 .ubar[hidden]{display:none}
 .ubar span{max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -184,7 +185,7 @@ main{margin-top:auto;margin-bottom:auto}
 </head>
 <body>
 <div class="orb o1"></div><div class="orb o2"></div><div class="grid"></div>
-<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25f4ee"/><stop offset=".5" stop-color="#8b7cff"/><stop offset="1" stop-color="#fe2c55"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25f4ee"/><stop offset=".5" stop-color="#8b7cff"/><stop offset="1" stop-color="#fe2c55"/></linearGradient><symbol id="dci" viewBox="0 0 24 24"><path fill="#fff" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></symbol></defs></svg>
 
 <main>
   <div class="brand"><h1>YH Key System</h1><p>Complete the steps to unlock your free key</p></div>
@@ -203,18 +204,22 @@ main{margin-top:auto;margin-bottom:auto}
       <label class="fld" id="aconfw" hidden>Confirm password<input id="aconf" type="password" autocomplete="new-password" maxlength="100"></label>
       <p class="aerr" id="aerr"></p>
       <button class="btn" id="asubmit">Log in</button>
-      <p class="tabnote" style="margin-top:12px">Your email is only used to verify your account</p>
     </section>
 
-    <!-- Account: email code -->
+    <!-- Account: hold 45s, then type the random 5-digit code -->
     <section class="view" data-v="verify">
-      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
-      <h2>Check your email</h2>
-      <p class="sub">We sent a 6-digit code to <b id="vmail"></b></p>
-      <input class="code6" id="vcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" aria-label="6-digit code">
-      <p class="aerr" id="verr"></p>
-      <button class="btn" id="vsubmit">Verify</button>
-      <button class="btn ghost" id="vresend">Resend code</button>
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h2>Verify you are human</h2>
+      <p class="sub" id="vsub">Press and hold the circle for 45 seconds.</p>
+      <div id="vholdbox">
+        <button class="hold" id="vhold" aria-label="Press and hold for 45 seconds"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" stroke="rgba(255,255,255,.1)"/><circle class="fg" id="vfg" cx="60" cy="60" r="56"/></svg><span id="vtxt">Hold</span></button>
+      </div>
+      <div id="vcodebox" hidden>
+        <div class="key vshow" id="vshow"></div>
+        <input class="code6" id="vcode" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="00000" aria-label="5-digit code">
+        <p class="aerr" id="verr"></p>
+        <button class="btn" id="vsubmit">Continue</button>
+      </div>
       <button class="btn ghost" id="vback">Back</button>
     </section>
 
@@ -278,7 +283,7 @@ main{margin-top:auto;margin-bottom:auto}
     </section>
   </div>
   <div class="code" id="codebox"><input id="codein" type="password" maxlength="6" placeholder="Access code" autocomplete="off" spellcheck="false" aria-label="Access code"><button id="codego">Apply</button></div>
-  <a class="dc" href="https://discord.gg/feWVmmJyc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg><span>Discord</span></a>
+  <a class="dc" href="https://discord.gg/feWVmmJyc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#dci"/></svg><span>Discord</span></a>
   <button class="btn ghost rb" id="repbtn"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>Report a problem</button>
   <p class="foot">YH Devx</p>
 </main>
@@ -288,7 +293,7 @@ main{margin-top:auto;margin-bottom:auto}
     <span class="pill"><i></i>Updating</span>
     <h2>Maintenance</h2>
     <p class="sub">Once the update is finished, we will announce it in our Discord server. Thank you for your patience.</p>
-    <a class="dc" href="https://discord.gg/feWVmmJyc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg><span>Discord</span></a>
+    <a class="dc" href="https://discord.gg/feWVmmJyc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#dci"/></svg><span>Discord</span></a>
   </div>
 </div>
 <div class="notice" id="notice" role="alertdialog" aria-modal="true" aria-labelledby="ntitle">
@@ -297,7 +302,7 @@ main{margin-top:auto;margin-bottom:auto}
     <h2 id="ntitle">Warning</h2>
     <div class="nl" id="nlines"></div>
     <button class="btn" id="nok">I Understand</button>
-    <a class="dc" href="https://discord.gg/feWVmmJyc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg><span>Discord</span></a>
+    <a class="dc" href="https://discord.gg/feWVmmJyc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#dci"/></svg><span>Discord</span></a>
   </div>
 </div>
 <div class="rmodal" id="rmodal" role="dialog" aria-modal="true" aria-labelledby="rtitle">
@@ -439,7 +444,7 @@ main{margin-top:auto;margin-bottom:auto}
     drawTabs();
   }
   $("#getkey").onclick=function(){go(4)};
-  // Keys per script: All (every script), ArabSpin PvP (pvp) and AutoFarm (farm)
+  // Keys per script: ArabSpin PvP (pvp) and AutoFarm (farm)
   var ORDER=["pvp","farm"];
   var NOTES={pvp:"Key for ArabSpin PvP only",farm:"Key for AutoFarm only"};
   function drawTabs(){
@@ -510,7 +515,7 @@ main{margin-top:auto;margin-bottom:auto}
     $("#left").textContent=[h,m,s].map(function(x){return String(x).padStart(2,"0")}).join(":");
   }
 
-  // Hold to verify
+  // Hold to verify (step 3 of the flow)
   var hold=$("#hold"),hfg=$("#hfg"),hstart=0,raf=0,HOLD=1600;
   function hframe(){
     var p=Math.min(1,(Date.now()-hstart)/HOLD);
@@ -559,7 +564,7 @@ main{margin-top:auto;margin-bottom:auto}
   $("#codego").onclick=submitCode;
   $("#codein").addEventListener("keydown",function(e){if(e.key==="Enter")submitCode()});
 
-  // Problem reports: sent to the Apps Script report endpoint (paste its URL below)
+  // Problem reports: sent to the Apps Script report endpoint
   var REPORT_URL="https://script.google.com/macros/s/AKfycbx6VTQlVQ4Vq2kG4YLwfpepAXzvjG0s58DPIUxYiEM9ZTufpA6VtC9KfNwpy73hlQ74Uw/exec";
   var rm=$("#rmodal");
   function openReport(){
@@ -599,8 +604,8 @@ main{margin-top:auto;margin-bottom:auto}
       .finally(function(){sending=false;btn.disabled=false;btn.textContent="Send report"});
   };
 
-  // Accounts: log in or create an account (email + password, then a 6-digit code sent by email)
-  var AK="yh_auth_v1",A=null,authView="auth",amode="login",pendMail="",cdTimer=0;
+  // Accounts: log in, or create an account (hold 45s, then type a random 5-digit code)
+  var AK="yh_auth_v1",A=null,authView="auth",amode="login",pendMail="",pendPw="";
   try{var _a=JSON.parse(localStorage.getItem(AK));if(_a&&_a.token&&_a.exp>Date.now())A=_a}catch(e){}
   var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var ERR={bad_email:"Enter a valid email",disposable:"Temporary emails are not allowed",weak_password:"Password must be at least 8 characters",
@@ -629,42 +634,58 @@ main{margin-top:auto;margin-bottom:auto}
     A=null;saveAuth();S={step:0,t:{},key:null};save();authView="auth";
     render();toast(code==="banned"?"This account is banned":"Please log in again");
   }
-  function startCd(){
-    var b=$("#vresend"),end=Date.now()+60000;
-    clearInterval(cdTimer);b.disabled=true;
-    cdTimer=setInterval(function(){
-      var n=Math.ceil((end-Date.now())/1000);
-      if(n<=0){clearInterval(cdTimer);b.disabled=false;b.textContent="Resend code"}
-      else b.textContent="Resend code ("+n+")";
-    },500);
-  }
   document.querySelectorAll("#atabs button").forEach(function(b){b.onclick=function(){amode=b.dataset.m;drawMode()}});
+
+  // Signup check: hold the circle 45 seconds, then type the random 5-digit code
+  var vcodeVal="",vh=0,vraf=0,VHOLD=45000;
+  function vReset(){cancelAnimationFrame(vraf);vraf=0;$("#vfg").style.strokeDashoffset=352;$("#vtxt").textContent="Hold"}
+  function vStart(){
+    vcodeVal="";$("#vcode").value="";verr("");
+    $("#vholdbox").hidden=false;$("#vcodebox").hidden=true;
+    $("#vsub").textContent="Press and hold the circle for 45 seconds.";vReset();
+  }
+  function vFrame(){
+    var left=Math.max(0,VHOLD-(Date.now()-vh));
+    $("#vfg").style.strokeDashoffset=352*left/VHOLD;
+    $("#vtxt").textContent=Math.ceil(left/1000)+"s";
+    if(left<=0){
+      vraf=0;
+      vcodeVal=String(10000+Math.floor(Math.random()*90000));
+      $("#vshow").textContent=vcodeVal;
+      $("#vholdbox").hidden=true;$("#vcodebox").hidden=false;
+      $("#vsub").textContent="Type the code shown above";
+      $("#vcode").focus();return;
+    }
+    vraf=requestAnimationFrame(vFrame);
+  }
+  var vb=$("#vhold");
+  vb.addEventListener("pointerdown",function(e){e.preventDefault();vh=Date.now();vraf=requestAnimationFrame(vFrame)});
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){vb.addEventListener(ev,function(){if(vraf)vReset()})});
+  vb.addEventListener("keydown",function(e){if((e.key===" "||e.key==="Enter")&&!vraf&&!e.repeat){e.preventDefault();vh=Date.now();vraf=requestAnimationFrame(vFrame)}});
+  vb.addEventListener("keyup",function(){if(vraf)vReset()});
+
   $("#asubmit").onclick=function(){
     var btn=$("#asubmit"),label=btn.textContent,email=$("#aemail").value.trim().toLowerCase(),pw=$("#apass").value;
     if(!EMAIL_RE.test(email)){aerr("Enter a valid email");return}
     if(pw.length<8){aerr("Password must be at least 8 characters");return}
-    if(amode==="signup"&&pw!==$("#aconf").value){aerr("Passwords do not match");return}
+    if(amode==="signup"){
+      if(pw!==$("#aconf").value){aerr("Passwords do not match");return}
+      pendMail=email;pendPw=pw;aerr("");authView="verify";vStart();render();return;
+    }
     aerr("");btn.disabled=true;btn.textContent="Please wait...";
-    post(API_URL,{action:amode,email:email,password:pw}).then(function(d){
-      if(!d||!d.ok)throw d;
-      if(amode==="signup"){pendMail=email;$("#vmail").textContent=email;verr("");authView="verify";render();startCd();$("#vcode").focus()}
-      else signedIn(d);
+    post(API_URL,{action:"login",email:email,password:pw}).then(function(d){
+      if(!d||!d.ok)throw d;signedIn(d);
     }).catch(function(d){aerr(errMsg(d))}).finally(function(){btn.disabled=false;btn.textContent=label});
   };
   $("#vsubmit").onclick=function(){
-    var btn=$("#vsubmit"),code=$("#vcode").value.replace(/\D/g,"");
-    if(code.length!==6){verr("Enter the 6-digit code");return}
-    verr("");btn.disabled=true;btn.textContent="Checking...";
-    post(API_URL,{action:"verify",email:pendMail,code:code}).then(function(d){
-      if(!d||!d.ok)throw d;signedIn(d);
-    }).catch(function(d){verr(errMsg(d))}).finally(function(){btn.disabled=false;btn.textContent="Verify"});
+    var btn=$("#vsubmit"),c=$("#vcode").value.replace(/\D/g,"");
+    if(!vcodeVal||c!==vcodeVal){verr("Wrong code");return}
+    verr("");btn.disabled=true;btn.textContent="Creating account...";
+    post(API_URL,{action:"signup",email:pendMail,password:pendPw,noverify:true}).then(function(d){
+      if(!d||!d.ok)throw d;pendPw="";signedIn(d);
+    }).catch(function(d){verr(errMsg(d))}).finally(function(){btn.disabled=false;btn.textContent="Continue"});
   };
-  $("#vresend").onclick=function(){
-    post(API_URL,{action:"resend",email:pendMail}).then(function(d){
-      if(!d||!d.ok)throw d;toast("New code sent");startCd();
-    }).catch(function(d){verr(errMsg(d))});
-  };
-  $("#vback").onclick=function(){clearInterval(cdTimer);authView="auth";render()};
+  $("#vback").onclick=function(){vReset();authView="auth";render()};
   $("#logout").onclick=function(){
     A=null;saveAuth();S={step:0,t:{},key:null};save();authView="auth";amode="login";drawMode();render();toast("Logged out");
   };
