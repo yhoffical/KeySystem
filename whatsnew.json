@@ -1,1 +1,9 @@
-{"enabled": false, "title": "What\u2019s New", "version": "", "lines": [], "updated": ""}
+{
+  "enabled": true,
+  "title": "What’s New",
+  "version": "v1.1.3",
+  "lines": [
+    "Create Account System New Key System Improved User Experience Bug Fixes and Improvements"
+  ],
+  "updated": "2026-11-29T14:29:30Z"
+}
