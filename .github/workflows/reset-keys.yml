@@ -17,7 +17,7 @@ jobs:
 
       - name: Invalidate every key on the server
         env:
-          KEY_API_URL: https://script.google.com/macros/s/AKfycbwrAlUzMnBxr6pBssQI-PPp63fFpQL64FO3gE5gIKyhxFLZaZFh2VHlbKhuUS_YHXzI/exec
+          KEY_API_URL: https://script.google.com/macros/s/AKfycbw12UAKAAyr6bdJQKsRZi6tO3TWOVBU7aZ4E4mMgAG7lRJCaAN7XEUDOQCi5W3gKxuT/exec
           ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
         run: |
           if [ -z "$ADMIN_KEY" ]; then echo "Missing secret ADMIN_KEY"; exit 1; fi
