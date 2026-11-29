@@ -158,6 +158,23 @@ main{margin-top:auto;margin-bottom:auto}
 .key.swap{animation:glow 2.4s ease-in-out infinite,swapin .4s cubic-bezier(.2,.9,.2,1)}
 @keyframes swapin{from{opacity:0;transform:translateY(10px)}}
 @media(max-width:420px){.tabs button{font-size:12px}}
+.tabs.two{grid-template-columns:1fr 1fr}
+.tabs.two i{width:calc((100% - 8px)/2)}
+.view .fld{text-align:left}
+.aerr{min-height:18px;color:#ff5c7c;font-size:13px;margin:-2px 0 12px}
+.code6{display:block;width:100%;margin:0 0 12px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px calc(14px + .5em);color:var(--tx);font:700 28px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5em;text-align:center;outline:0;transition:border-color .3s,box-shadow .3s}
+.code6:focus{border-color:var(--cy);box-shadow:0 0 18px rgba(37,244,238,.22)}
+.ubar{display:flex;align-items:center;justify-content:center;gap:10px;margin:-6px 0 14px;font-size:12px;color:var(--mut)}
+.ubar[hidden]{display:none}
+.ubar span{max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ubar button{background:none;border:1px solid var(--line);color:var(--tx);border-radius:9px;padding:4px 10px;font:600 12px "Space Grotesk",sans-serif;cursor:pointer;transition:.25s}
+.ubar button:hover{border-color:var(--pk)}
+.acc{max-height:240px;overflow:auto;text-align:left;margin-top:12px;border:1px solid var(--line);border-radius:12px}
+.acc div{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;font-size:13px;border-bottom:1px solid var(--line)}
+.acc div:last-child{border-bottom:0}
+.acc div:first-child{color:var(--mut);font-size:12px}
+.acc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc small{color:var(--mut);white-space:nowrap}
 .toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:#16132a;border:1px solid var(--line);padding:11px 18px;border-radius:12px;font-size:14px;transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:9}
 .toast.show{transform:translate(-50%,0)}
 .foot{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
@@ -171,9 +188,36 @@ main{margin-top:auto;margin-bottom:auto}
 
 <main>
   <div class="brand"><h1>YH Key System</h1><p>Complete the steps to unlock your free key</p></div>
+  <div class="ubar" id="userbar" hidden><span id="uemail"></span><button id="logout">Log out</button></div>
   <div class="steps" id="steps"></div>
 
   <div class="card">
+    <!-- Account: log in / create account -->
+    <section class="view" data-v="auth">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <h2>Welcome</h2>
+      <p class="sub">Log in or create an account to get your key</p>
+      <div class="tabs two" id="atabs"><i id="atabind"></i><button data-m="login">Log in</button><button data-m="signup">Create account</button></div>
+      <label class="fld">Email<input id="aemail" type="email" autocomplete="email" maxlength="120"></label>
+      <label class="fld">Password<input id="apass" type="password" autocomplete="current-password" maxlength="100"></label>
+      <label class="fld" id="aconfw" hidden>Confirm password<input id="aconf" type="password" autocomplete="new-password" maxlength="100"></label>
+      <p class="aerr" id="aerr"></p>
+      <button class="btn" id="asubmit">Log in</button>
+      <p class="tabnote" style="margin-top:12px">Your email is only used to verify your account</p>
+    </section>
+
+    <!-- Account: email code -->
+    <section class="view" data-v="verify">
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+      <h2>Check your email</h2>
+      <p class="sub">We sent a 6-digit code to <b id="vmail"></b></p>
+      <input class="code6" id="vcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" aria-label="6-digit code">
+      <p class="aerr" id="verr"></p>
+      <button class="btn" id="vsubmit">Verify</button>
+      <button class="btn ghost" id="vresend">Resend code</button>
+      <button class="btn ghost" id="vback">Back</button>
+    </section>
+
     <!-- 0 Follow -->
     <section class="view" data-v="0">
       <div class="ico"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
@@ -305,6 +349,8 @@ main{margin-top:auto;margin-bottom:auto}
         <div class="st"><b data-k="resets">0</b><span>Key resets</span></div>
       </div>
       <button class="btn ghost" id="aref">Refresh</button>
+      <button class="btn ghost" id="aacc">Show all accounts</button>
+      <div class="acc" id="acclist" hidden></div>
     </div>
   </div>
 </div>
@@ -314,7 +360,7 @@ main{margin-top:auto;margin-bottom:auto}
 (function(){
   var PROFILE="https://www.tiktok.com/@yh_devx";
   var VIDEO="https://vt.tiktok.com/ZSs6eG8Aq/";
-  var API_URL="https://script.google.com/macros/s/AKfycbx0UV2W7tvtD7A4lTzt3_T-zO71FcfmAofQcgO7U1UpaR-W36a-WdcVH6hyHulwL165/exec";
+  var API_URL="https://script.google.com/macros/s/AKfycbwrSmRR047OZVm6MR6RZsH1xNSwemuOegrtHji3TUiPtInL5jbSV7F898c6zYglX7eU/exec";
   var WAIT=50000, LIFE=24*60*60*1000, SK="yh_keysys_v2";
   var $=function(s){return document.querySelector(s)};
   var S=load();
@@ -343,10 +389,14 @@ main{margin-top:auto;margin-bottom:auto}
 
   function go(n){S.step=n;save();render()}
   function render(){
-    document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("show",+v.dataset.v===S.step)});
+    var gate=!A;
+    document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("show",gate?v.dataset.v===authView:v.dataset.v===String(S.step))});
+    $("#steps").style.display=gate?"none":"flex";
+    $("#userbar").hidden=gate;
+    if(A)$("#uemail").textContent=A.email;
     drawSteps();
-    $("#codebox").style.display=S.step===4?"none":"flex";
-    if(S.step===4)renderKey();
+    $("#codebox").style.display=(gate||S.step===4)?"none":"flex";
+    if(!gate&&S.step===4)renderKey();
     tick();
   }
 
@@ -404,14 +454,16 @@ main{margin-top:auto;margin-bottom:auto}
   }
   function makeKey(id,btn){
     if(creating||MAINT)return;
+    if(!A){authFail("auth");return}
     var prev=S.sel||"all";
     creating=true;S.keys=S.keys||{};
     if(btn){btn.disabled=true;btn.textContent="Creating..."}
     else{S.sel=id;$("#keyout").textContent="Creating key..."}
     drawTabs();
-    fetch(API_URL+"?action=generate&script="+id)
+    fetch(API_URL+"?action=generate&script="+id+"&token="+encodeURIComponent(A.token))
       .then(function(r){return r.json()})
       .then(function(data){
+        if(data&&(data.error==="auth"||data.error==="banned")){creating=false;authFail(data.error);return}
         if(!data||!data.key)throw new Error("No key");
         S.keys[id]={v:String(data.key).trim(),exp:data.exp||Date.now()+LIFE};
         S.sel=id;S.key=S.keys[id];save();
@@ -546,6 +598,96 @@ main{margin-top:auto;margin-bottom:auto}
       })
       .catch(function(){toast("Could not send the report")})
       .finally(function(){sending=false;btn.disabled=false;btn.textContent="Send report"});
+  };
+
+  // Accounts: log in or create an account (email + password, then a 6-digit code sent by email)
+  var AK="yh_auth_v1",A=null,authView="auth",amode="login",pendMail="",cdTimer=0;
+  try{var _a=JSON.parse(localStorage.getItem(AK));if(_a&&_a.token&&_a.exp>Date.now())A=_a}catch(e){}
+  var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var ERR={bad_email:"Enter a valid email",disposable:"Temporary emails are not allowed",weak_password:"Password must be at least 8 characters",
+    exists:"This email already has an account. Log in instead",too_fast:"Please wait a minute and try again",mail_failed:"Could not send the email. Try again later",
+    quota:"Too many signups today. Try again tomorrow",no_pending:"The code expired. Create the account again",bad_code:"Wrong code",
+    too_many:"Too many attempts. Try again in a few minutes",bad_login:"Wrong email or password",banned:"This account is banned",server_error:"Server error. Try again"};
+  function errMsg(d){return (d&&ERR[d.error])||"Something went wrong. Try again"}
+  function saveAuth(){try{if(A)localStorage.setItem(AK,JSON.stringify(A));else localStorage.removeItem(AK)}catch(e){}}
+  function aerr(m){$("#aerr").textContent=m||""}
+  function verr(m){$("#verr").textContent=m||""}
+  function drawMode(){
+    var sg=amode==="signup";
+    $("#aconfw").hidden=!sg;
+    $("#asubmit").textContent=sg?"Create account":"Log in";
+    $("#apass").setAttribute("autocomplete",sg?"new-password":"current-password");
+    $("#atabind").style.transform="translateX("+(sg?100:0)+"%)";
+    document.querySelectorAll("#atabs button").forEach(function(b){b.classList.toggle("on",b.dataset.m===amode)});
+    aerr("");
+  }
+  function signedIn(d){
+    A={email:d.email,token:d.token,exp:d.exp};saveAuth();authView="auth";
+    $("#apass").value="";$("#aconf").value="";$("#vcode").value="";
+    render();toast("Welcome");
+  }
+  function authFail(code){
+    A=null;saveAuth();S={step:0,t:{},key:null};save();authView="auth";
+    render();toast(code==="banned"?"This account is banned":"Please log in again");
+  }
+  function startCd(){
+    var b=$("#vresend"),end=Date.now()+60000;
+    clearInterval(cdTimer);b.disabled=true;
+    cdTimer=setInterval(function(){
+      var n=Math.ceil((end-Date.now())/1000);
+      if(n<=0){clearInterval(cdTimer);b.disabled=false;b.textContent="Resend code"}
+      else b.textContent="Resend code ("+n+")";
+    },500);
+  }
+  document.querySelectorAll("#atabs button").forEach(function(b){b.onclick=function(){amode=b.dataset.m;drawMode()}});
+  $("#asubmit").onclick=function(){
+    var btn=$("#asubmit"),label=btn.textContent,email=$("#aemail").value.trim().toLowerCase(),pw=$("#apass").value;
+    if(!EMAIL_RE.test(email)){aerr("Enter a valid email");return}
+    if(pw.length<8){aerr("Password must be at least 8 characters");return}
+    if(amode==="signup"&&pw!==$("#aconf").value){aerr("Passwords do not match");return}
+    aerr("");btn.disabled=true;btn.textContent="Please wait...";
+    post(API_URL,{action:amode,email:email,password:pw}).then(function(d){
+      if(!d||!d.ok)throw d;
+      if(amode==="signup"){pendMail=email;$("#vmail").textContent=email;verr("");authView="verify";render();startCd();$("#vcode").focus()}
+      else signedIn(d);
+    }).catch(function(d){aerr(errMsg(d))}).finally(function(){btn.disabled=false;btn.textContent=label});
+  };
+  $("#vsubmit").onclick=function(){
+    var btn=$("#vsubmit"),code=$("#vcode").value.replace(/\D/g,"");
+    if(code.length!==6){verr("Enter the 6-digit code");return}
+    verr("");btn.disabled=true;btn.textContent="Checking...";
+    post(API_URL,{action:"verify",email:pendMail,code:code}).then(function(d){
+      if(!d||!d.ok)throw d;signedIn(d);
+    }).catch(function(d){verr(errMsg(d))}).finally(function(){btn.disabled=false;btn.textContent="Verify"});
+  };
+  $("#vresend").onclick=function(){
+    post(API_URL,{action:"resend",email:pendMail}).then(function(d){
+      if(!d||!d.ok)throw d;toast("New code sent");startCd();
+    }).catch(function(d){verr(errMsg(d))});
+  };
+  $("#vback").onclick=function(){clearInterval(cdTimer);authView="auth";render()};
+  $("#logout").onclick=function(){
+    A=null;saveAuth();S={step:0,t:{},key:null};save();authView="auth";amode="login";drawMode();render();toast("Logged out");
+  };
+  ["aemail","apass","aconf"].forEach(function(id){$("#"+id).addEventListener("keydown",function(e){if(e.key==="Enter")$("#asubmit").click()})});
+  $("#vcode").addEventListener("keydown",function(e){if(e.key==="Enter")$("#vsubmit").click()});
+  drawMode();
+
+  // Admin: show all accounts
+  $("#aacc").onclick=function(){
+    var b=$("#aacc");b.disabled=true;b.textContent="Loading...";
+    post(API_URL,{action:"accounts",admin:admKey}).then(function(d){
+      if(!d||!d.ok)throw new Error("denied");
+      var box=$("#acclist");box.innerHTML="";
+      var h=document.createElement("div");h.textContent=d.accounts.length+" accounts";box.appendChild(h);
+      d.accounts.forEach(function(a){
+        var r=document.createElement("div"),e=document.createElement("span"),t=document.createElement("small");
+        e.textContent=a.email;
+        t.textContent=a.banned?"Banned":new Date(a.created).toLocaleDateString();
+        r.appendChild(e);r.appendChild(t);box.appendChild(r);
+      });
+      box.hidden=false;
+    }).catch(function(){toast("Could not load accounts")}).finally(function(){b.disabled=false;b.textContent="Show all accounts"});
   };
 
   // What's new popup (shown once per update, text comes from whatsnew.json)
