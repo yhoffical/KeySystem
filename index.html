@@ -607,7 +607,7 @@ main{margin-top:auto;margin-bottom:auto}
     exists:"This email already has an account. Log in instead",too_fast:"Please wait a minute and try again",mail_failed:"Could not send the email. Try again later",
     quota:"Too many signups today. Try again tomorrow",no_pending:"The code expired. Create the account again",bad_code:"Wrong code",
     too_many:"Too many attempts. Try again in a few minutes",bad_login:"Wrong email or password",banned:"This account is banned",server_error:"Server error. Try again"};
-  function errMsg(d){if(d&&d.error==="server_error"&&d.detail)return "Server error: "+d.detail;return (d&&ERR[d.error])||"Something went wrong. Try again"}
+  function errMsg(d){if(d&&d.detail&&(d.error==="server_error"||d.error==="mail_failed"))return (d.error==="mail_failed"?"Could not send the email: ":"Server error: ")+d.detail;return (d&&ERR[d.error])||"Something went wrong. Try again"}
   function saveAuth(){try{if(A)localStorage.setItem(AK,JSON.stringify(A));else localStorage.removeItem(AK)}catch(e){}}
   function aerr(m){$("#aerr").textContent=m||""}
   function verr(m){$("#verr").textContent=m||""}
