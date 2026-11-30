@@ -164,18 +164,42 @@ main{margin-top:auto;margin-bottom:auto}
 .aerr{min-height:18px;color:#ff5c7c;font-size:13px;margin:-2px 0 12px}
 .code6{display:block;width:100%;margin:0 0 12px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px calc(14px + .5em);color:var(--tx);font:700 28px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5em;text-align:center;outline:0;transition:border-color .3s,box-shadow .3s}
 .code6:focus{border-color:var(--cy);box-shadow:0 0 18px rgba(37,244,238,.22)}
-.vshow{font-size:34px;font-weight:700;letter-spacing:.35em;padding-left:calc(14px + .35em);text-align:center}
-.ubar{display:flex;align-items:center;justify-content:center;gap:10px;margin:-6px 0 14px;font-size:12px;color:var(--mut)}
-.ubar[hidden]{display:none}
-.ubar span{max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ubar button{background:none;border:1px solid var(--line);color:var(--tx);border-radius:9px;padding:4px 10px;font:600 12px "Space Grotesk",sans-serif;cursor:pointer;transition:.25s}
-.ubar button:hover{border-color:var(--pk)}
 .acc{max-height:240px;overflow:auto;text-align:left;margin-top:12px;border:1px solid var(--line);border-radius:12px}
 .acc div{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;font-size:13px;border-bottom:1px solid var(--line)}
 .acc div:last-child{border-bottom:0}
 .acc div:first-child{color:var(--mut);font-size:12px}
 .acc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .acc small{color:var(--mut);white-space:nowrap}
+.me{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:12px;z-index:15}
+.me[hidden]{display:none}
+.mebtn{display:flex;align-items:center;gap:8px;padding:7px 15px 7px 10px;border-radius:99px;background:rgba(13,11,24,.9);border:1px solid var(--line);color:var(--tx);font:700 14px "Space Grotesk",sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .25s,transform .2s}
+.mebtn:hover{border-color:var(--cy)}
+.mebtn:active{transform:scale(.97)}
+.mebtn svg{width:22px;height:22px}
+.mebtn:focus-visible,.memenu button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.memenu{margin-top:8px;min-width:200px;max-width:260px;padding:12px;border-radius:14px;background:rgba(13,11,24,.97);border:1px solid var(--line);box-shadow:0 18px 40px -12px rgba(0,0,0,.8);animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+.memenu[hidden]{display:none}
+.memenu p{font-size:12px;color:var(--mut);word-break:break-all;margin-bottom:10px}
+.memenu button{width:100%;padding:9px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--tx);font:700 13px "Space Grotesk",sans-serif;cursor:pointer;transition:.25s}
+.memenu button:hover{border-color:var(--pk)}
+body.in{padding-top:68px}
+.prem{margin-top:18px;text-align:left}
+.prem h3{font-size:15px;margin-bottom:10px;text-align:center}
+.prow{display:flex;gap:8px;margin-bottom:8px}
+.prem input,.prem select{flex:1;min-width:0;width:100%;margin-bottom:8px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--tx);font:500 14px "Space Grotesk",sans-serif;outline:0}
+.prow input,.prow select{margin-bottom:0}
+.prem input:focus,.prem select:focus{border-color:var(--cy)}
+.prem input:disabled,.prem select:disabled{opacity:.4}
+.prem option{background:#0d0b17}
+.pl{margin-top:10px;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.pk{padding:12px;border-bottom:1px solid var(--line);font-size:12px}
+.pk:last-child{border-bottom:0}
+.pk code{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--cy);word-break:break-all;margin-bottom:4px;font-size:12px}
+.pk .pm{color:var(--mut);margin-bottom:8px;line-height:1.5}
+.pk .pa{display:flex;gap:6px;flex-wrap:wrap}
+.pk button{border:1px solid var(--line);background:transparent;color:var(--tx);border-radius:8px;padding:6px 10px;font:600 12px "Space Grotesk",sans-serif;cursor:pointer;transition:border-color .2s}
+.pk button:hover{border-color:var(--cy)}.pk button.dn:hover{border-color:var(--pk)}
+.pe{padding:14px;text-align:center;color:var(--mut);font-size:13px}
 .toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:#16132a;border:1px solid var(--line);padding:11px 18px;border-radius:12px;font-size:14px;transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:9}
 .toast.show{transform:translate(-50%,0)}
 .foot{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
@@ -185,7 +209,7 @@ main{margin-top:auto;margin-bottom:auto}
 </head>
 <body>
 <div class="orb o1"></div><div class="orb o2"></div><div class="grid"></div>
-<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25f4ee"/><stop offset=".5" stop-color="#8b7cff"/><stop offset="1" stop-color="#fe2c55"/></linearGradient><symbol id="dci" viewBox="0 0 24 24"><path fill="#fff" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25f4ee"/><stop offset=".5" stop-color="#8b7cff"/><stop offset="1" stop-color="#fe2c55"/></linearGradient></defs></svg>
 
 <main>
   <div class="brand"><h1>YH Key System</h1><p>Complete the steps to unlock your free key</p></div>
@@ -197,7 +221,7 @@ main{margin-top:auto;margin-bottom:auto}
       <div class="ico"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
       <h2>Follow on TikTok</h2>
       <p class="sub">Open the profile, follow @yh_devx, then come back and wait for the timer to finish.</p>
-      <div class="ring" id="ring0" hidden><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="56"/><circle class="fg" cx="60" cy="60" r="56"/></svg><b>50</b></div>
+      <div class="ring" id="ring0" hidden><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="56"/><circle class="fg" cx="60" cy="60" r="56"/></svg><b>20</b></div>
       <button class="btn" id="open0">Open TikTok profile</button>
       <button class="btn ghost" id="next0" disabled>Continue</button>
     </section>
@@ -207,7 +231,7 @@ main{margin-top:auto;margin-bottom:auto}
       <div class="ico"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
       <h2>Like the video</h2>
       <p class="sub">Open the video, tap the like button, then return and wait for the timer to finish.</p>
-      <div class="ring" id="ring1" hidden><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="56"/><circle class="fg" cx="60" cy="60" r="56"/></svg><b>50</b></div>
+      <div class="ring" id="ring1" hidden><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="56"/><circle class="fg" cx="60" cy="60" r="56"/></svg><b>20</b></div>
       <button class="btn" id="open1">Open TikTok video</button>
       <button class="btn ghost" id="next1" disabled>Continue</button>
     </section>
@@ -252,7 +276,7 @@ main{margin-top:auto;margin-bottom:auto}
     </section>
   </div>
   <div class="code" id="codebox"><input id="codein" type="password" maxlength="6" placeholder="Access code" autocomplete="off" spellcheck="false" aria-label="Access code"><button id="codego">Apply</button></div>
-  <a class="dc" href="https://discord.gg/feWVmmJyc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#dci"/></svg><span>Discord</span></a>
+  <a class="dc" href="https://discord.gg/feWVmmJyc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg><span>Discord</span></a>
   <button class="btn ghost rb" id="repbtn"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>Report a problem</button>
   <p class="foot">YH Devx</p>
 </main>
@@ -262,7 +286,7 @@ main{margin-top:auto;margin-bottom:auto}
     <span class="pill"><i></i>Updating</span>
     <h2>Maintenance</h2>
     <p class="sub">Once the update is finished, we will announce it in our Discord server. Thank you for your patience.</p>
-    <a class="dc" href="https://discord.gg/feWVmmJyc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#dci"/></svg><span>Discord</span></a>
+    <a class="dc" href="https://discord.gg/feWVmmJyc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg><span>Discord</span></a>
   </div>
 </div>
 <div class="notice" id="notice" role="alertdialog" aria-modal="true" aria-labelledby="ntitle">
@@ -271,7 +295,7 @@ main{margin-top:auto;margin-bottom:auto}
     <h2 id="ntitle">Warning</h2>
     <div class="nl" id="nlines"></div>
     <button class="btn" id="nok">I Understand</button>
-    <a class="dc" href="https://discord.gg/feWVmmJyc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#dci"/></svg><span>Discord</span></a>
+    <a class="dc" href="https://discord.gg/feWVmmJyc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg><span>Discord</span></a>
   </div>
 </div>
 <div class="rmodal" id="rmodal" role="dialog" aria-modal="true" aria-labelledby="rtitle">
@@ -320,9 +344,31 @@ main{margin-top:auto;margin-bottom:auto}
         <div class="st"><b data-k="bound">0</b><span>Keys in use</span></div>
         <div class="st"><b data-k="blocked">0</b><span>Blocked accounts</span></div>
         <div class="st"><b data-k="resets">0</b><span>Key resets</span></div>
+        <div class="st"><b data-k="premium">0</b><span>Premium keys</span></div>
+        <div class="st"><b data-k="premiumBound">0</b><span>Premium in use</span></div>
       </div>
       <button class="btn ghost" id="aref">Refresh</button>
+      <div class="prem">
+        <h3>Premium keys</h3>
+        <div class="prow"><input id="pamt" type="number" min="1" value="30" inputmode="decimal" aria-label="Time"><select id="punit" aria-label="Unit"><option value="days">Days</option><option value="hours">Hours</option><option value="lifetime">Lifetime</option></select></div>
+        <select id="pstart" aria-label="When the time starts"><option value="first_use">Time starts at first use</option><option value="now">Time starts now</option></select>
+        <button class="btn" id="apre">Create Premium key</button>
+        <div class="key" id="prekey" hidden style="margin-top:12px"></div>
+        <button class="btn ghost" id="precopy" hidden>Copy premium key</button>
+        <button class="btn ghost" id="alist">Show premium keys</button>
+        <div class="pl" id="plist" hidden></div>
+      </div>
     </div>
+  </div>
+</div>
+<div class="me" id="me" hidden>
+  <button class="mebtn" id="mebtn" aria-haspopup="true" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="bite"><rect width="24" height="24" fill="#fff"/><circle cx="19.2" cy="5.2" r="4.6" fill="#000"/></mask></defs><circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="5" mask="url(#bite)"/></svg>
+    <span>You</span>
+  </button>
+  <div class="memenu" id="memenu" hidden>
+    <p id="uemail"></p>
+    <button id="logout">Log out</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -331,7 +377,7 @@ main{margin-top:auto;margin-bottom:auto}
 (function(){
   var PROFILE="https://www.tiktok.com/@yh_devx";
   var VIDEO="https://vt.tiktok.com/ZSs6eG8Aq/";
-  var API_URL="https://script.google.com/macros/s/AKfycbzjKEz1u_3GSgG7bA80lvCykOcYIPVMHgNuEX0rBU2-Ndsmp9vrWNzIAZganM7gMQ/exec";
+  var API_URL="https://script.google.com/macros/s/AKfycbwQ_Wz-iFfhqZfmpnWhNMjfUwJeRAh-7KpKtA-epky6oN473yYtoE68VfWnBTfJRrMs/exec";
   var WAIT=50000, LIFE=24*60*60*1000, SK="yh_keysys_v2";
   var $=function(s){return document.querySelector(s)};
   var S=load();
@@ -360,8 +406,7 @@ main{margin-top:auto;margin-bottom:auto}
 
   function go(n){S.step=n;save();render()}
   function render(){
-    document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("show",v.dataset.v===String(S.step))});
-    $("#steps").style.display="flex";
+    document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("show",+v.dataset.v===S.step)});
     drawSteps();
     $("#codebox").style.display=S.step===4?"none":"flex";
     if(S.step===4)renderKey();
@@ -408,7 +453,7 @@ main{margin-top:auto;margin-bottom:auto}
     drawTabs();
   }
   $("#getkey").onclick=function(){go(4)};
-  // Keys per script: ArabSpin PvP (pvp) and AutoFarm (farm)
+  // Keys per script: All (every script), ArabSpin PvP (pvp) and AutoFarm (farm)
   var ORDER=["pvp","farm"];
   var NOTES={pvp:"Key for ArabSpin PvP only",farm:"Key for AutoFarm only"};
   function drawTabs(){
@@ -477,7 +522,7 @@ main{margin-top:auto;margin-bottom:auto}
     $("#left").textContent=[h,m,s].map(function(x){return String(x).padStart(2,"0")}).join(":");
   }
 
-  // Hold to verify (step 3 of the flow)
+  // Hold to verify
   var hold=$("#hold"),hfg=$("#hfg"),hstart=0,raf=0,HOLD=1600;
   function hframe(){
     var p=Math.min(1,(Date.now()-hstart)/HOLD);
@@ -526,8 +571,8 @@ main{margin-top:auto;margin-bottom:auto}
   $("#codego").onclick=submitCode;
   $("#codein").addEventListener("keydown",function(e){if(e.key==="Enter")submitCode()});
 
-  // Problem reports: sent to the Apps Script report endpoint
-  var REPORT_URL="https://script.google.com/macros/s/AKfycbx6VTQlVQ4Vq2kG4YLwfpepAXzvjG0s58DPIUxYiEM9ZTufpA6VtC9KfNwpy73hlQ74Uw/exec";
+  // Problem reports: sent to the Apps Script report endpoint (paste its URL below)
+  var REPORT_URL="https://script.google.com/macros/s/AKfycbzCGETvDuYT-k4Okpj_uO7FYtRSXXLFWDHzyB-9Lzj7n1nOEVTxdOc4yylMtvxY-gl4/exec";
   var rm=$("#rmodal");
   function openReport(){
     $("#rform").style.display="block";$("#rok").style.display="none";
@@ -612,13 +657,14 @@ main{margin-top:auto;margin-bottom:auto}
   function openAdm(){$("#adm").classList.add("show");$("#alock").hidden=false;$("#astats").hidden=true;$("#akey").value="";$("#akey").focus()}
   function closeAdm(){
     $("#adm").classList.remove("show");admKey="";
+    $("#prekey").hidden=true;$("#prekey").textContent="";$("#precopy").hidden=true;$("#plist").hidden=true;$("#plist").innerHTML="";
     if(location.hash==="#admin"){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
   }
   function loadStats(btn,label){
     btn.disabled=true;btn.textContent="Loading...";
     post(API_URL,{action:"stats",admin:admKey}).then(function(a){
       if(!a||!a.ok)throw new Error("denied");
-      var vals={created:a.created,active:a.active,expired:a.expired,resets:a.resets,bound:a.bound,blocked:a.blocked};
+      var vals={created:a.created,active:a.active,expired:a.expired,resets:a.resets,bound:a.bound,blocked:a.blocked,premium:a.premium,premiumBound:a.premiumBound};
       document.querySelectorAll("#astats [data-k]").forEach(function(el){countUp(el,vals[el.dataset.k])});
       $("#alock").hidden=true;$("#astats").hidden=false;
     }).catch(function(){admKey="";toast("Wrong key or server error")})
@@ -630,6 +676,72 @@ main{margin-top:auto;margin-bottom:auto}
   };
   $("#akey").addEventListener("keydown",function(e){if(e.key==="Enter")$("#ago").click()});
   $("#aref").onclick=function(){loadStats($("#aref"),"Refresh")};
+  // Premium keys: create, list, extend, unbind, delete (all checked by the server with the admin key)
+  function copyText(v,msg){
+    var done=function(){toast(msg||"Copied")};
+    if(navigator.clipboard){navigator.clipboard.writeText(v).then(done,function(){fallback(v);done()})}
+    else{fallback(v);done()}
+  }
+  function fmtLeft(ms){
+    var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+    return d>0?d+"d "+h+"h":h>0?h+"h "+m+"m":m+"m";
+  }
+  function durText(ms){
+    var d=ms/864e5;
+    return d>=1?(Math.round(d*10)/10)+" days":(Math.round(ms/36e5*10)/10)+" hours";
+  }
+  function premInfo(k){
+    if(k.exp>=9e12&&!k.dur)return "Lifetime";
+    if(!k.userId&&k.dur)return durText(k.dur)+" after first use";
+    if(k.exp<=Date.now())return "Expired";
+    return "Expires in "+fmtLeft(k.exp-Date.now());
+  }
+  function premAct(body,okMsg){
+    post(API_URL,Object.assign({admin:admKey},body)).then(function(d){
+      if(!d||!d.ok)throw new Error("fail");
+      toast(okMsg);loadPrem();loadStats($("#aref"),"Refresh");
+    }).catch(function(){toast("That did not work")});
+  }
+  function loadPrem(){
+    var b=$("#alist");b.disabled=true;b.textContent="Loading...";
+    post(API_URL,{action:"premium_list",admin:admKey}).then(function(d){
+      if(!d||!d.ok)throw new Error("denied");
+      var box=$("#plist");box.innerHTML="";
+      if(!d.keys.length){var e=document.createElement("div");e.className="pe";e.textContent="No premium keys yet";box.appendChild(e)}
+      d.keys.forEach(function(k){
+        var row=document.createElement("div");row.className="pk";
+        var c=document.createElement("code");c.textContent=k.key;
+        var m=document.createElement("div");m.className="pm";
+        m.textContent=(k.userId?"Used by "+(k.username||"unknown")+" ("+k.userId+")":"Not used yet")+" \u00b7 "+premInfo(k);
+        var a=document.createElement("div");a.className="pa";
+        function btn(t,fn,cls){var x=document.createElement("button");x.textContent=t;if(cls)x.className=cls;x.onclick=fn;a.appendChild(x)}
+        btn("Copy",function(){copyText(k.key,"Premium key copied")});
+        btn("Add time",function(){
+          var v=prompt("Add how many days? Type 0 for lifetime","7");if(v===null)return;
+          var n=parseFloat(v);if(isNaN(n)||n<0){toast("Enter a valid number");return}
+          premAct(n===0?{action:"premium_extend",key:k.key,unit:"lifetime"}:{action:"premium_extend",key:k.key,amount:n,unit:"days"},"Time added");
+        });
+        if(k.userId)btn("Unbind",function(){if(confirm("Free this key so another account can use it?"))premAct({action:"premium_unbind",key:k.key},"Key unbound")});
+        btn("Delete",function(){if(confirm("Delete this premium key? It stops working right away."))premAct({action:"premium_delete",key:k.key},"Key deleted")},"dn");
+        row.appendChild(c);row.appendChild(m);row.appendChild(a);box.appendChild(row);
+      });
+      box.hidden=false;
+    }).catch(function(){toast("Could not load the premium keys")}).finally(function(){b.disabled=false;b.textContent="Show premium keys"});
+  }
+  $("#alist").onclick=loadPrem;
+  $("#punit").onchange=function(){var l=this.value==="lifetime";$("#pamt").disabled=l;$("#pstart").disabled=l};
+  $("#apre").onclick=function(){
+    var unit=$("#punit").value,amt=parseFloat($("#pamt").value);
+    if(unit!=="lifetime"&&!(amt>0)){toast("Enter a valid time");return}
+    var b=$("#apre");b.disabled=true;b.textContent="Creating...";
+    post(API_URL,{action:"premium",admin:admKey,amount:amt,unit:unit,start:$("#pstart").value}).then(function(d){
+      if(!d||!d.ok||!d.key)throw new Error("fail");
+      var k=$("#prekey");k.textContent=d.key;k.hidden=false;$("#precopy").hidden=false;
+      toast("Premium key created");loadStats($("#aref"),"Refresh");
+      if(!$("#plist").hidden)loadPrem();
+    }).catch(function(){toast("Could not create the key")}).finally(function(){b.disabled=false;b.textContent="Create Premium key"});
+  };
+  $("#precopy").onclick=function(){var v=$("#prekey").textContent;if(v)copyText(v,"Premium key copied")};
   $("#aclose").onclick=closeAdm;
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("#adm").classList.contains("show"))closeAdm()});
   function chkHash(){if(location.hash==="#admin")openAdm()}
