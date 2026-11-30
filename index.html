@@ -189,40 +189,9 @@ main{margin-top:auto;margin-bottom:auto}
 
 <main>
   <div class="brand"><h1>YH Key System</h1><p>Complete the steps to unlock your free key</p></div>
-  <div class="ubar" id="userbar" hidden><span id="uemail"></span><button id="logout">Log out</button></div>
   <div class="steps" id="steps"></div>
 
   <div class="card">
-    <!-- Account: log in / create account -->
-    <section class="view" data-v="auth">
-      <div class="ico"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-      <h2>Welcome</h2>
-      <p class="sub">Log in or create an account to get your key</p>
-      <div class="tabs two" id="atabs"><i id="atabind"></i><button data-m="login">Log in</button><button data-m="signup">Create account</button></div>
-      <label class="fld">Email<input id="aemail" type="email" autocomplete="email" maxlength="120"></label>
-      <label class="fld">Password<input id="apass" type="password" autocomplete="current-password" maxlength="100"></label>
-      <label class="fld" id="aconfw" hidden>Confirm password<input id="aconf" type="password" autocomplete="new-password" maxlength="100"></label>
-      <p class="aerr" id="aerr"></p>
-      <button class="btn" id="asubmit">Log in</button>
-    </section>
-
-    <!-- Account: hold 20s, then type the random 5-digit code -->
-    <section class="view" data-v="verify">
-      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-      <h2>Verify you are human</h2>
-      <p class="sub" id="vsub">Press and hold the circle for 20 seconds.</p>
-      <div id="vholdbox">
-        <button class="hold" id="vhold" aria-label="Press and hold for 20 seconds"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" stroke="rgba(255,255,255,.1)"/><circle class="fg" id="vfg" cx="60" cy="60" r="56"/></svg><span id="vtxt">Hold</span></button>
-      </div>
-      <div id="vcodebox" hidden>
-        <div class="key vshow" id="vshow"></div>
-        <input class="code6" id="vcode" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="00000" aria-label="5-digit code">
-        <p class="aerr" id="verr"></p>
-        <button class="btn" id="vsubmit">Continue</button>
-      </div>
-      <button class="btn ghost" id="vback">Back</button>
-    </section>
-
     <!-- 0 Follow -->
     <section class="view" data-v="0">
       <div class="ico"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
@@ -353,8 +322,6 @@ main{margin-top:auto;margin-bottom:auto}
         <div class="st"><b data-k="resets">0</b><span>Key resets</span></div>
       </div>
       <button class="btn ghost" id="aref">Refresh</button>
-      <button class="btn ghost" id="aacc">Show all accounts</button>
-      <div class="acc" id="acclist" hidden></div>
     </div>
   </div>
 </div>
@@ -393,14 +360,11 @@ main{margin-top:auto;margin-bottom:auto}
 
   function go(n){S.step=n;save();render()}
   function render(){
-    var gate=!A;
-    document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("show",gate?v.dataset.v===authView:v.dataset.v===String(S.step))});
-    $("#steps").style.display=gate?"none":"flex";
-    $("#userbar").hidden=gate;
-    if(A)$("#uemail").textContent=A.email;
+    document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("show",v.dataset.v===String(S.step))});
+    $("#steps").style.display="flex";
     drawSteps();
-    $("#codebox").style.display=(gate||S.step===4)?"none":"flex";
-    if(!gate&&S.step===4)renderKey();
+    $("#codebox").style.display=S.step===4?"none":"flex";
+    if(S.step===4)renderKey();
     tick();
   }
 
@@ -458,16 +422,14 @@ main{margin-top:auto;margin-bottom:auto}
   }
   function makeKey(id,btn){
     if(creating||MAINT)return;
-    if(!A){authFail("auth");return}
     var prev=S.sel||"pvp";
     creating=true;S.keys=S.keys||{};
     if(btn){btn.disabled=true;btn.textContent="Creating..."}
     else{S.sel=id;$("#keyout").textContent="Creating key..."}
     drawTabs();
-    fetch(API_URL+"?action=generate&script="+id+"&token="+encodeURIComponent(A.token))
+    fetch(API_URL+"?action=generate&script="+id)
       .then(function(r){return r.json()})
       .then(function(data){
-        if(data&&(data.error==="auth"||data.error==="banned")){creating=false;authFail(data.error);return}
         if(!data||!data.key)throw new Error("No key");
         S.keys[id]={v:String(data.key).trim(),exp:data.exp||Date.now()+LIFE};
         S.sel=id;S.key=S.keys[id];save();
@@ -604,112 +566,6 @@ main{margin-top:auto;margin-bottom:auto}
       .finally(function(){sending=false;btn.disabled=false;btn.textContent="Send report"});
   };
 
-  // Accounts: log in, or create an account (hold 20s, then type a random 5-digit code)
-  var AK="yh_auth_v1",A=null,authView="auth",amode="login",pendMail="",pendPw="";
-  try{var _a=JSON.parse(localStorage.getItem(AK));if(_a&&_a.token&&_a.exp>Date.now())A=_a}catch(e){}
-  var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  var ERR={bad_email:"Enter a valid email",disposable:"Temporary emails are not allowed",weak_password:"Password must be at least 8 characters",
-    exists:"This email already has an account. Log in instead",too_fast:"Please wait a minute and try again",mail_failed:"Could not send the email. Try again later",
-    quota:"Too many signups today. Try again tomorrow",no_pending:"The code expired. Create the account again",bad_code:"Wrong code",
-    too_many:"Too many attempts. Try again in a few minutes",bad_login:"Wrong email or password",banned:"This account is banned",server_error:"Server error. Try again"};
-  function errMsg(d){return (d&&ERR[d.error])||"Something went wrong. Try again"}
-  function saveAuth(){try{if(A)localStorage.setItem(AK,JSON.stringify(A));else localStorage.removeItem(AK)}catch(e){}}
-  function aerr(m){$("#aerr").textContent=m||""}
-  function verr(m){$("#verr").textContent=m||""}
-  function drawMode(){
-    var sg=amode==="signup";
-    $("#aconfw").hidden=!sg;
-    $("#asubmit").textContent=sg?"Create account":"Log in";
-    $("#apass").setAttribute("autocomplete",sg?"new-password":"current-password");
-    $("#atabind").style.transform="translateX("+(sg?100:0)+"%)";
-    document.querySelectorAll("#atabs button").forEach(function(b){b.classList.toggle("on",b.dataset.m===amode)});
-    aerr("");
-  }
-  function signedIn(d){
-    A={email:d.email,token:d.token,exp:d.exp};saveAuth();authView="auth";
-    $("#apass").value="";$("#aconf").value="";$("#vcode").value="";
-    render();toast("Welcome");
-  }
-  function authFail(code){
-    A=null;saveAuth();S={step:0,t:{},key:null};save();authView="auth";
-    render();toast(code==="banned"?"This account is banned":"Please log in again");
-  }
-  document.querySelectorAll("#atabs button").forEach(function(b){b.onclick=function(){amode=b.dataset.m;drawMode()}});
-
-  // Signup check: hold the circle 45 seconds, then type the random 5-digit code
-  var vcodeVal="",vh=0,vraf=0,VHOLD=20000;
-  function vReset(){cancelAnimationFrame(vraf);vraf=0;$("#vfg").style.strokeDashoffset=352;$("#vtxt").textContent="Hold"}
-  function vStart(){
-    vcodeVal="";$("#vcode").value="";verr("");
-    $("#vholdbox").hidden=false;$("#vcodebox").hidden=true;
-    $("#vsub").textContent="Press and hold the circle for 20 seconds.";vReset();
-  }
-  function vFrame(){
-    var left=Math.max(0,VHOLD-(Date.now()-vh));
-    $("#vfg").style.strokeDashoffset=352*left/VHOLD;
-    $("#vtxt").textContent=Math.ceil(left/1000)+"s";
-    if(left<=0){
-      vraf=0;
-      vcodeVal=String(10000+Math.floor(Math.random()*90000));
-      $("#vshow").textContent=vcodeVal;
-      $("#vholdbox").hidden=true;$("#vcodebox").hidden=false;
-      $("#vsub").textContent="Type the code shown above";
-      $("#vcode").focus();return;
-    }
-    vraf=requestAnimationFrame(vFrame);
-  }
-  var vb=$("#vhold");
-  vb.addEventListener("pointerdown",function(e){e.preventDefault();vh=Date.now();vraf=requestAnimationFrame(vFrame)});
-  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){vb.addEventListener(ev,function(){if(vraf)vReset()})});
-  vb.addEventListener("keydown",function(e){if((e.key===" "||e.key==="Enter")&&!vraf&&!e.repeat){e.preventDefault();vh=Date.now();vraf=requestAnimationFrame(vFrame)}});
-  vb.addEventListener("keyup",function(){if(vraf)vReset()});
-
-  $("#asubmit").onclick=function(){
-    var btn=$("#asubmit"),label=btn.textContent,email=$("#aemail").value.trim().toLowerCase(),pw=$("#apass").value;
-    if(!EMAIL_RE.test(email)){aerr("Enter a valid email");return}
-    if(pw.length<8){aerr("Password must be at least 8 characters");return}
-    if(amode==="signup"){
-      if(pw!==$("#aconf").value){aerr("Passwords do not match");return}
-      pendMail=email;pendPw=pw;aerr("");authView="verify";vStart();render();return;
-    }
-    aerr("");btn.disabled=true;btn.textContent="Please wait...";
-    post(API_URL,{action:"login",email:email,password:pw}).then(function(d){
-      if(!d||!d.ok)throw d;signedIn(d);
-    }).catch(function(d){aerr(errMsg(d))}).finally(function(){btn.disabled=false;btn.textContent=label});
-  };
-  $("#vsubmit").onclick=function(){
-    var btn=$("#vsubmit"),c=$("#vcode").value.replace(/\D/g,"");
-    if(!vcodeVal||c!==vcodeVal){verr("Wrong code");return}
-    verr("");btn.disabled=true;btn.textContent="Creating account...";
-    post(API_URL,{action:"signup",email:pendMail,password:pendPw,noverify:true}).then(function(d){
-      if(!d||!d.ok)throw d;pendPw="";signedIn(d);
-    }).catch(function(d){verr(errMsg(d))}).finally(function(){btn.disabled=false;btn.textContent="Continue"});
-  };
-  $("#vback").onclick=function(){vReset();authView="auth";render()};
-  $("#logout").onclick=function(){
-    A=null;saveAuth();S={step:0,t:{},key:null};save();authView="auth";amode="login";drawMode();render();toast("Logged out");
-  };
-  ["aemail","apass","aconf"].forEach(function(id){$("#"+id).addEventListener("keydown",function(e){if(e.key==="Enter")$("#asubmit").click()})});
-  $("#vcode").addEventListener("keydown",function(e){if(e.key==="Enter")$("#vsubmit").click()});
-  drawMode();
-
-  // Admin: show all accounts
-  $("#aacc").onclick=function(){
-    var b=$("#aacc");b.disabled=true;b.textContent="Loading...";
-    post(API_URL,{action:"accounts",admin:admKey}).then(function(d){
-      if(!d||!d.ok)throw new Error("denied");
-      var box=$("#acclist");box.innerHTML="";
-      var h=document.createElement("div");h.textContent=d.accounts.length+" accounts";box.appendChild(h);
-      d.accounts.forEach(function(a){
-        var r=document.createElement("div"),e=document.createElement("span"),t=document.createElement("small");
-        e.textContent=a.email;
-        t.textContent=a.banned?"Banned":new Date(a.created).toLocaleDateString();
-        r.appendChild(e);r.appendChild(t);box.appendChild(r);
-      });
-      box.hidden=false;
-    }).catch(function(){toast("Could not load accounts")}).finally(function(){b.disabled=false;b.textContent="Show all accounts"});
-  };
-
   // What's new popup (shown once per update, text comes from whatsnew.json)
   var WK="yh_whatsnew_seen",pendWN=null;
   function fetchWN(){
@@ -843,6 +699,5 @@ main{margin-top:auto;margin-bottom:auto}
   render();
 })();
 </script>
-<script src="me.js"></script>
 </body>
 </html>
