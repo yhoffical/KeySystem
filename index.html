@@ -206,13 +206,13 @@ main{margin-top:auto;margin-bottom:auto}
       <button class="btn" id="asubmit">Log in</button>
     </section>
 
-    <!-- Account: hold 45s, then type the random 5-digit code -->
+    <!-- Account: hold 20s, then type the random 5-digit code -->
     <section class="view" data-v="verify">
       <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
       <h2>Verify you are human</h2>
-      <p class="sub" id="vsub">Press and hold the circle for 45 seconds.</p>
+      <p class="sub" id="vsub">Press and hold the circle for 20 seconds.</p>
       <div id="vholdbox">
-        <button class="hold" id="vhold" aria-label="Press and hold for 45 seconds"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" stroke="rgba(255,255,255,.1)"/><circle class="fg" id="vfg" cx="60" cy="60" r="56"/></svg><span id="vtxt">Hold</span></button>
+        <button class="hold" id="vhold" aria-label="Press and hold for 20 seconds"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" stroke="rgba(255,255,255,.1)"/><circle class="fg" id="vfg" cx="60" cy="60" r="56"/></svg><span id="vtxt">Hold</span></button>
       </div>
       <div id="vcodebox" hidden>
         <div class="key vshow" id="vshow"></div>
@@ -364,7 +364,7 @@ main{margin-top:auto;margin-bottom:auto}
 (function(){
   var PROFILE="https://www.tiktok.com/@yh_devx";
   var VIDEO="https://vt.tiktok.com/ZSs6eG8Aq/";
-  var API_URL="https://script.google.com/macros/s/AKfycbyHWnUZYgemKMDPyWNyf_XHWiKkoMlNipu5SqDJaHR5oDg46Nk6dc4y2ect58N7bUxr/exec";
+  var API_URL="https://script.google.com/macros/s/AKfycbw12UAKAAyr6bdJQKsRZi6tO3TWOVBU7aZ4E4mMgAG7lRJCaAN7XEUDOQCi5W3gKxuT/exec";
   var WAIT=50000, LIFE=24*60*60*1000, SK="yh_keysys_v2";
   var $=function(s){return document.querySelector(s)};
   var S=load();
@@ -604,7 +604,7 @@ main{margin-top:auto;margin-bottom:auto}
       .finally(function(){sending=false;btn.disabled=false;btn.textContent="Send report"});
   };
 
-  // Accounts: log in, or create an account (hold 45s, then type a random 5-digit code)
+  // Accounts: log in, or create an account (hold 20s, then type a random 5-digit code)
   var AK="yh_auth_v1",A=null,authView="auth",amode="login",pendMail="",pendPw="";
   try{var _a=JSON.parse(localStorage.getItem(AK));if(_a&&_a.token&&_a.exp>Date.now())A=_a}catch(e){}
   var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -637,12 +637,12 @@ main{margin-top:auto;margin-bottom:auto}
   document.querySelectorAll("#atabs button").forEach(function(b){b.onclick=function(){amode=b.dataset.m;drawMode()}});
 
   // Signup check: hold the circle 45 seconds, then type the random 5-digit code
-  var vcodeVal="",vh=0,vraf=0,VHOLD=45000;
+  var vcodeVal="",vh=0,vraf=0,VHOLD=20000;
   function vReset(){cancelAnimationFrame(vraf);vraf=0;$("#vfg").style.strokeDashoffset=352;$("#vtxt").textContent="Hold"}
   function vStart(){
     vcodeVal="";$("#vcode").value="";verr("");
     $("#vholdbox").hidden=false;$("#vcodebox").hidden=true;
-    $("#vsub").textContent="Press and hold the circle for 45 seconds.";vReset();
+    $("#vsub").textContent="Press and hold the circle for 20 seconds.";vReset();
   }
   function vFrame(){
     var left=Math.max(0,VHOLD-(Date.now()-vh));
@@ -843,5 +843,6 @@ main{margin-top:auto;margin-bottom:auto}
   render();
 })();
 </script>
+<script src="me.js"></script>
 </body>
 </html>
