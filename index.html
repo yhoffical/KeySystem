@@ -130,13 +130,6 @@ h2{font-size:22px;letter-spacing:-.01em;margin-bottom:8px}
 .wl{list-style:none;padding:0;margin:0 0 22px;text-align:left}
 .wl li{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;margin-bottom:8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#dcdaea;font-size:15px;line-height:1.5;opacity:0;animation:up .6s cubic-bezier(.2,.8,.2,1) forwards}
 .wl li::before{content:"\2713";flex:none;width:22px;height:22px;margin-top:1px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#07060d;background:linear-gradient(135deg,var(--cy),#8b7cff 55%,var(--pk))}
-.adm{position:fixed;inset:0;z-index:28;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(7,6,13,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.adm.show{display:flex;animation:fade .4s}
-.acard{width:100%;max-width:440px;animation:nin .6s cubic-bezier(.2,.9,.2,1.08) both}
-.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
-.st{padding:18px 10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
-.st b{display:block;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,var(--cy),#8b7cff,var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}
-.st span{font-size:12px;color:var(--mut)}
 .brand h1,.ncard h2,.wcard h2,.st b{line-height:1.35;padding:.08em .04em .18em;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .brand h1{display:inline-block;overflow:visible}
 /* Let the page and every popup scroll when the screen is short (iPad landscape) */
@@ -164,12 +157,6 @@ main{margin-top:auto;margin-bottom:auto}
 .aerr{min-height:18px;color:#ff5c7c;font-size:13px;margin:-2px 0 12px}
 .code6{display:block;width:100%;margin:0 0 12px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px calc(14px + .5em);color:var(--tx);font:700 28px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5em;text-align:center;outline:0;transition:border-color .3s,box-shadow .3s}
 .code6:focus{border-color:var(--cy);box-shadow:0 0 18px rgba(37,244,238,.22)}
-.acc{max-height:240px;overflow:auto;text-align:left;margin-top:12px;border:1px solid var(--line);border-radius:12px}
-.acc div{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;font-size:13px;border-bottom:1px solid var(--line)}
-.acc div:last-child{border-bottom:0}
-.acc div:first-child{color:var(--mut);font-size:12px}
-.acc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.acc small{color:var(--mut);white-space:nowrap}
 .me{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:12px;z-index:15}
 .me[hidden]{display:none}
 .mebtn{display:flex;align-items:center;gap:8px;padding:7px 15px 7px 10px;border-radius:99px;background:rgba(13,11,24,.9);border:1px solid var(--line);color:var(--tx);font:700 14px "Space Grotesk",sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .25s,transform .2s}
@@ -183,23 +170,84 @@ main{margin-top:auto;margin-bottom:auto}
 .memenu button{width:100%;padding:9px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--tx);font:700 13px "Space Grotesk",sans-serif;cursor:pointer;transition:.25s}
 .memenu button:hover{border-color:var(--pk)}
 body.in{padding-top:68px}
-.prem{margin-top:18px;text-align:left}
-.prem h3{font-size:15px;margin-bottom:10px;text-align:center}
-.prow{display:flex;gap:8px;margin-bottom:8px}
-.prem input,.prem select{flex:1;min-width:0;width:100%;margin-bottom:8px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--tx);font:500 14px "Space Grotesk",sans-serif;outline:0}
-.prow input,.prow select{margin-bottom:0}
-.prem input:focus,.prem select:focus{border-color:var(--cy)}
-.prem input:disabled,.prem select:disabled{opacity:.4}
-.prem option{background:#0d0b17}
-.pl{margin-top:10px;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:12px}
-.pk{padding:12px;border-bottom:1px solid var(--line);font-size:12px}
-.pk:last-child{border-bottom:0}
-.pk code{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--cy);word-break:break-all;margin-bottom:4px;font-size:12px}
-.pk .pm{color:var(--mut);margin-bottom:8px;line-height:1.5}
-.pk .pa{display:flex;gap:6px;flex-wrap:wrap}
-.pk button{border:1px solid var(--line);background:transparent;color:var(--tx);border-radius:8px;padding:6px 10px;font:600 12px "Space Grotesk",sans-serif;cursor:pointer;transition:border-color .2s}
-.pk button:hover{border-color:var(--cy)}.pk button.dn:hover{border-color:var(--pk)}
-.pe{padding:14px;text-align:center;color:var(--mut);font-size:13px}
+.ap{position:fixed;inset:0;z-index:28;display:none;padding:18px;background:radial-gradient(900px 500px at 15% -10%,rgba(37,244,238,.13),transparent 60%),radial-gradient(900px 500px at 95% 110%,rgba(254,44,85,.14),transparent 60%),rgba(5,4,10,.95);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ap.show{display:block;animation:fade .4s}
+.apwrap{position:relative;max-width:900px;margin:12px auto;border-radius:28px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(22,18,40,.96),rgba(10,8,20,.96));box-shadow:0 50px 140px -30px rgba(0,0,0,.95),0 0 0 1px rgba(139,124,255,.07) inset;overflow:hidden;animation:nin .7s cubic-bezier(.2,.9,.2,1.05) both}
+.apwrap::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--cy),#8b7cff,var(--pk),var(--cy));background-size:200% 100%;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+.aphead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 28px 18px}
+.apbrand{display:flex;align-items:center;gap:14px}
+.aplogo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cy),#8b7cff 55%,var(--pk));box-shadow:0 10px 30px -8px rgba(139,124,255,.7)}
+.aplogo svg{width:24px;height:24px;stroke:#07060d;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.apbrand b{display:block;font-size:19px;letter-spacing:-.01em}
+.apbrand small{display:flex;align-items:center;gap:7px;color:var(--mut);font-size:12px;margin-top:2px}
+.apbrand small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pk);box-shadow:0 0 10px var(--pk)}
+.apwrap.on .apbrand small::before{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.apx{width:40px;height:40px;border-radius:13px;border:1px solid var(--line);background:transparent;color:var(--mut);font-size:22px;line-height:1;cursor:pointer;transition:.25s}
+.apx:hover{color:var(--tx);border-color:var(--pk);transform:rotate(90deg)}
+.aplock{padding:30px 28px 56px;text-align:center}
+.vault{position:relative;width:96px;height:96px;margin:0 auto 22px;border-radius:30px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(37,244,238,.15),rgba(254,44,85,.15));border:1px solid var(--line);animation:float 3.5s ease-in-out infinite}
+.vault svg{width:42px;height:42px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.vault::before,.vault::after{content:"";position:absolute;inset:0;border-radius:30px;border:1.5px solid var(--cy);opacity:0;animation:rip 2.8s ease-out infinite}
+.vault::after{animation-delay:1.4s;border-color:var(--pk)}
+.aplock h2{font-size:26px}
+.aplock p.sub{margin-bottom:22px}
+.apbox{max-width:360px;margin:0 auto}
+.apbox.bad{animation:shake .4s}
+.apin{display:block;width:100%;margin-bottom:12px;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:14px;padding:15px 16px;color:var(--tx);font:500 15px "Space Grotesk",sans-serif;outline:0;transition:border-color .3s,box-shadow .3s}
+.apin:focus{border-color:var(--cy);box-shadow:0 0 22px rgba(37,244,238,.2)}
+.apin::placeholder{color:var(--mut)}
+select.apin{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.apin option{background:#0d0b17}
+.apin:disabled{opacity:.4}
+.aperr{min-height:20px;margin-top:12px;color:#ff5c7c;font-size:13px}
+.aptabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:0 28px 22px;padding:5px;border-radius:16px;background:rgba(0,0,0,.4);border:1px solid var(--line)}
+.aptabs i{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:12px;background:linear-gradient(135deg,var(--cy),#8b7cff 55%,var(--pk));transition:transform .45s cubic-bezier(.2,.9,.2,1);box-shadow:0 8px 22px -8px rgba(139,124,255,.8)}
+.aptabs button{position:relative;z-index:1;border:0;background:transparent;color:var(--mut);padding:12px 4px;border-radius:12px;font:700 14px "Space Grotesk",sans-serif;cursor:pointer;transition:color .3s}
+.aptabs button.on{color:#07060d}
+.appane{display:none;padding:0 28px 30px}
+.appane.show{display:block;animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+.apgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.apst{position:relative;padding:20px 16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));overflow:hidden;opacity:0;animation:up .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*55ms);transition:transform .3s,border-color .3s,box-shadow .3s}
+.apst::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,var(--cy),#8b7cff,var(--pk));opacity:.55;transform:scaleX(.35);transform-origin:left;transition:transform .5s}
+.apst:hover{transform:translateY(-4px);border-color:rgba(139,124,255,.5);box-shadow:0 18px 40px -18px rgba(139,124,255,.6)}
+.apst:hover::after{transform:scaleX(1)}
+.apst b{display:block;font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;padding-bottom:.1em;background:linear-gradient(90deg,var(--cy),#8b7cff,var(--pk));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.apst span{font-size:12px;color:var(--mut);letter-spacing:.03em}
+.aph{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
+.aprow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aprow .apin{margin-bottom:10px}
+.apkey{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;word-break:break-all;color:var(--cy);background:rgba(0,0,0,.45);border:1px dashed rgba(37,244,238,.5);border-radius:14px;padding:16px;margin-top:12px;line-height:1.5;animation:glow 2.4s ease-in-out infinite}
+.apkey.spin{color:#8b7cff;border-color:rgba(139,124,255,.6)}
+.apnote{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;color:var(--mut);font-size:12px}
+.apbadge{display:inline-block;padding:4px 12px;border-radius:99px;background:linear-gradient(135deg,var(--cy),#8b7cff 55%,var(--pk));color:#07060d;font-weight:700;font-size:12px}
+.apmini{border:1px solid var(--line);background:transparent;color:var(--tx);border-radius:10px;padding:8px 14px;font:600 12px "Space Grotesk",sans-serif;cursor:pointer;transition:border-color .2s,transform .2s}
+.apmini:hover{border-color:var(--cy);transform:translateY(-1px)}
+.apmini.dn:hover{border-color:var(--pk)}
+.aplist{margin-top:16px;display:grid;gap:10px}
+.apk{padding:16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);animation:up .5s cubic-bezier(.2,.8,.2,1) both;transition:border-color .3s}
+.apk:hover{border-color:rgba(139,124,255,.45)}
+.apk code{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--cy);word-break:break-all;font-size:13px;margin-bottom:6px}
+.apk .pm{color:var(--mut);font-size:12px;line-height:1.5;margin-bottom:12px}
+.apk .pa{display:flex;gap:8px;flex-wrap:wrap}
+.apempty{padding:26px;text-align:center;color:var(--mut);font-size:13px;border:1px dashed var(--line);border-radius:16px}
+.aptools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.apc{padding:22px 18px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012));transition:transform .3s,border-color .3s,box-shadow .3s;opacity:0;animation:up .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*90ms)}
+.apc:hover{transform:translateY(-4px);border-color:rgba(139,124,255,.5);box-shadow:0 24px 50px -22px rgba(139,124,255,.6)}
+.apci{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;margin-bottom:14px;background:linear-gradient(135deg,rgba(37,244,238,.18),rgba(254,44,85,.16));border:1px solid var(--line)}
+.apci svg{width:23px;height:23px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.apc h3{font-size:17px;margin-bottom:6px}
+.apc p{color:var(--mut);font-size:13px;line-height:1.55;margin-bottom:14px}
+.apc .btn{padding:13px 16px}
+.apinfo{margin-top:12px;border-radius:14px;border:1px solid var(--line);overflow:hidden;font-size:12px}
+.apinfo div{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.apinfo div:last-child{border-bottom:0}
+.apinfo span{color:var(--mut)}
+.apinfo b{text-align:right;word-break:break-all}
+.apinfo .ok{color:var(--ok)}.apinfo .no{color:#ff5c7c}
+.apacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+textarea.apin{min-height:120px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;margin-top:12px}
+@media(max-width:760px){.apgrid{grid-template-columns:repeat(2,1fr)}.aptools{grid-template-columns:1fr}.aphead{padding:20px 18px 14px}.aptabs{margin:0 18px 18px}.appane{padding:0 18px 24px}}
 .toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:#16132a;border:1px solid var(--line);padding:11px 18px;border-radius:12px;font-size:14px;transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:9}
 .toast.show{transform:translate(-50%,0)}
 .foot{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
@@ -276,7 +324,7 @@ body.in{padding-top:68px}
     </section>
   </div>
   <div class="code" id="codebox"><input id="codein" type="password" maxlength="6" placeholder="Access code" autocomplete="off" spellcheck="false" aria-label="Access code"><button id="codego">Apply</button></div>
-  <a class="dc" href="https://discord.gg/feWVmmJyc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg><span>Discord</span></a>
+  <a class="dc" href="https://discord.gg/6hPww9jVJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg><span>Discord</span></a>
   <button class="btn ghost rb" id="repbtn"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>Report a problem</button>
   <p class="foot">YH Devx</p>
 </main>
@@ -286,7 +334,7 @@ body.in{padding-top:68px}
     <span class="pill"><i></i>Updating</span>
     <h2>Maintenance</h2>
     <p class="sub">Once the update is finished, we will announce it in our Discord server. Thank you for your patience.</p>
-    <a class="dc" href="https://discord.gg/feWVmmJyc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg><span>Discord</span></a>
+    <a class="dc" href="https://discord.gg/6hPww9jVJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg><span>Discord</span></a>
   </div>
 </div>
 <div class="notice" id="notice" role="alertdialog" aria-modal="true" aria-labelledby="ntitle">
@@ -295,7 +343,7 @@ body.in{padding-top:68px}
     <h2 id="ntitle">Warning</h2>
     <div class="nl" id="nlines"></div>
     <button class="btn" id="nok">I Understand</button>
-    <a class="dc" href="https://discord.gg/feWVmmJyc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg><span>Discord</span></a>
+    <a class="dc" href="https://discord.gg/6hPww9jVJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg><span>Discord</span></a>
   </div>
 </div>
 <div class="rmodal" id="rmodal" role="dialog" aria-modal="true" aria-labelledby="rtitle">
@@ -327,57 +375,58 @@ body.in{padding-top:68px}
     <button class="btn" id="wnok">Awesome</button>
   </div>
 </div>
-<div class="adm" id="adm" role="dialog" aria-modal="true" aria-labelledby="atitle">
-  <div class="card acard">
-    <button class="rx" id="aclose" aria-label="Close">&times;</button>
-    <h2 id="atitle">Admin</h2>
-    <div id="alock">
-      <p class="sub">Enter your admin key to view the stats</p>
-      <label class="fld">Admin key<input id="akey" type="password" autocomplete="off"></label>
-      <button class="btn" id="ago">Unlock</button>
+<div class="ap" id="ap" role="dialog" aria-modal="true" aria-label="Admin panel">
+  <div class="apwrap" id="apwrap">
+    <div class="aphead">
+      <div class="apbrand"><div class="aplogo"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><b>Admin Panel</b><small id="apsub">Locked</small></div></div>
+      <button class="apx" id="apclose" aria-label="Close">&times;</button>
     </div>
-    <div id="astats" hidden>
-      <div class="sg">
-        <div class="st"><b data-k="created">0</b><span>Keys created</span></div>
-        <div class="st"><b data-k="active">0</b><span>Active keys</span></div>
-        <div class="st"><b data-k="expired">0</b><span>Expired keys</span></div>
-        <div class="st"><b data-k="bound">0</b><span>Keys in use</span></div>
-        <div class="st"><b data-k="blocked">0</b><span>Blocked accounts</span></div>
-        <div class="st"><b data-k="resets">0</b><span>Key resets</span></div>
-        <div class="st"><b data-k="premium">0</b><span>Premium keys</span></div>
-        <div class="st"><b data-k="premiumBound">0</b><span>Premium in use</span></div>
+    <div class="aplock" id="aplock">
+      <div class="vault"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+      <h2>Restricted area</h2>
+      <p class="sub">Enter the admin key to continue</p>
+      <div class="apbox" id="apbox">
+        <input class="apin" id="akey" type="password" autocomplete="off" placeholder="Admin key" aria-label="Admin key">
+        <button class="btn" id="ago">Unlock</button>
+        <p class="aperr" id="aperr"></p>
       </div>
-      <button class="btn ghost" id="aref">Refresh</button>
-      <div class="prem">
-        <h3>Premium keys</h3>
-        <div class="prow"><input id="pamt" type="number" min="1" value="30" inputmode="decimal" aria-label="Time"><select id="punit" aria-label="Unit"><option value="days">Days</option><option value="hours">Hours</option><option value="lifetime">Lifetime</option></select></div>
-        <select id="pstart" aria-label="When the time starts"><option value="first_use">Time starts at first use</option><option value="now">Time starts now</option></select>
+    </div>
+    <div id="apmain" hidden>
+      <nav class="aptabs" id="aptabs"><i id="aptind"></i><button data-t="over">Overview</button><button data-t="prem">Premium</button><button data-t="tools">Tools</button></nav>
+      <section class="appane" data-p="over">
+        <div class="apgrid"><div class="apst" style="--i:0"><b data-k="created">0</b><span>Keys created</span></div><div class="apst" style="--i:1"><b data-k="active">0</b><span>Active keys</span></div><div class="apst" style="--i:2"><b data-k="expired">0</b><span>Expired keys</span></div><div class="apst" style="--i:3"><b data-k="bound">0</b><span>Keys in use</span></div><div class="apst" style="--i:4"><b data-k="blocked">0</b><span>Blocked accounts</span></div><div class="apst" style="--i:5"><b data-k="resets">0</b><span>Key resets</span></div><div class="apst" style="--i:6"><b data-k="premium">0</b><span>Premium keys</span></div><div class="apst" style="--i:7"><b data-k="premiumBound">0</b><span>Premium in use</span></div></div>
+        <button class="btn ghost" id="aref" style="margin-top:0">Refresh</button>
+      </section>
+      <section class="appane" data-p="prem">
+        <p class="aph">Create a premium key</p>
+        <div class="aprow"><input class="apin" id="pamt" type="number" min="1" value="30" inputmode="decimal" aria-label="Time"><select class="apin" id="punit" aria-label="Unit"><option value="days">Days</option><option value="hours">Hours</option><option value="lifetime">Lifetime</option></select></div>
+        <select class="apin" id="pstart" aria-label="When the time starts"><option value="first_use">Time starts at first use</option><option value="now">Time starts now</option></select>
         <button class="btn" id="apre">Create Premium key</button>
-        <div class="key" id="prekey" hidden style="margin-top:12px"></div>
-        <button class="btn ghost" id="precopy" hidden>Copy premium key</button>
-        <button class="btn ghost" id="alist">Show premium keys</button>
-        <div class="pl" id="plist" hidden></div>
-      </div>
+        <div id="premres"></div>
+        <p class="aph" style="margin-top:28px">All premium keys</p>
+        <button class="btn ghost" id="alist" style="margin-top:0">Refresh list</button>
+        <div class="aplist" id="plist"></div>
+      </section>
+      <section class="appane" data-p="tools">
+        <div class="aptools">
+          <div class="apc" style="--i:0"><div class="apci"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2"/><circle cx="15.5" cy="15.5" r="1.2"/><circle cx="12" cy="12" r="1.2"/></svg></div><h3>Lucky Key</h3><p>Spin for a random premium key with a surprise time from 1 to 30 days.</p><button class="btn" id="lucky">Spin</button><div id="luckyres"></div></div>
+          <div class="apc" style="--i:1"><div class="apci"><svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg></div><h3>Bulk Create</h3><p>Make many premium keys at once with the time set in the Premium tab.</p><select class="apin" id="bcount" aria-label="How many"><option value="5">5 keys</option><option value="10">10 keys</option><option value="25">25 keys</option><option value="50">50 keys</option></select><button class="btn" id="bulk">Create keys</button><div id="bulkres"></div></div>
+          <div class="apc" style="--i:2"><div class="apci"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Inspect Key</h3><p>Paste any key to see who uses it, when it ends, and manage it.</p><input class="apin" id="inspin" placeholder="YHFree= or YHPremium=" autocomplete="off" spellcheck="false" aria-label="Key to inspect"><button class="btn" id="insp">Check key</button><div id="inspres"></div></div>
+        </div>
+      </section>
     </div>
-  </div>
-</div>
-<div class="me" id="me" hidden>
-  <button class="mebtn" id="mebtn" aria-haspopup="true" aria-expanded="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="bite"><rect width="24" height="24" fill="#fff"/><circle cx="19.2" cy="5.2" r="4.6" fill="#000"/></mask></defs><circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="5" mask="url(#bite)"/></svg>
-    <span>You</span>
-  </button>
-  <div class="memenu" id="memenu" hidden>
-    <p id="uemail"></p>
-    <button id="logout">Log out</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
 (function(){
+  // The important strings are stored scrambled and decoded here
+  function _d(x){var b=atob(x),k="yh7",o="";for(var i=0;i<b.length;i++)o+=String.fromCharCode(b.charCodeAt(i)^k.charCodeAt(i%3));return o}
+  var ROUTE=_d("GAxaEAZHGAZSFVo=");
   var PROFILE="https://www.tiktok.com/@yh_devx";
   var VIDEO="https://vt.tiktok.com/ZSs6eG8Aq/";
-  var API_URL="https://script.google.com/macros/s/AKfycbzEWU0zYmDYBsXYTDR1Z_8vBscWDmpppwR9Elw9DfEOVbVGscJ90voSbZgkbhjzjr27/exec";
+  var API_URL=_d("ERxDCRsNVkdEGhpeCRwZHgdYHgRSVwtYFEdaGAtFFhsYCkd2Mg5OGgpAKDdgA0VePw5fCDJRFBhZLgB5NAJRLB99HDp2EUUAMhh8DSkaHBhcAF5YN1wAShFuDQdyT1BhHz9ZOzxRMzpFNBsYHBBSGg==");
   var WAIT=50000, LIFE=24*60*60*1000, SK="yh_keysys_v2";
   var $=function(s){return document.querySelector(s)};
   var S=load();
@@ -572,7 +621,7 @@ body.in{padding-top:68px}
   $("#codein").addEventListener("keydown",function(e){if(e.key==="Enter")submitCode()});
 
   // Problem reports: sent to the Apps Script report endpoint (paste its URL below)
-  var REPORT_URL="https://script.google.com/macros/s/AKfycbzCGETvDuYT-k4Okpj_uO7FYtRSXXLFWDHzyB-9Lzj7n1nOEVTxdOc4yylMtvxY-gl4/exec";
+  var REPORT_URL=_d("ERxDCRsNVkdEGhpeCRwZHgdYHgRSVwtYFEdaGAtFFhsYCkd2Mg5OGgpNOi9yLR5zDDFjVAMDNgNHEzdCNl9xIBxlKjBvNS5gPSBNACoaQCRNE19ZSAZ4PD5jAQx4GlxOAAR6DR5PIEVQFVwYHBBSGg==");
   var rm=$("#rmodal");
   function openReport(){
     $("#rform").style.display="block";$("#rok").style.display="none";
@@ -643,108 +692,197 @@ body.in{padding-top:68px}
   };
   fetchWN();
 
-  // Admin stats panel: open the site with #admin. Data is only returned by the servers when the admin key matches
+  // Admin panel: open the site with the secret route. Every number and action is checked by the server with the admin key
   var admKey="";
+  var DAY=864e5,TABS=["over","prem","tools"];
   function post(url,body){
     return fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)})
       .then(function(r){return r.json()});
   }
+  function adm(body){return post(API_URL,Object.assign({admin:admKey},body))}
   function countUp(el,to){
     if(typeof to!=="number"){el.textContent="-";return}
     var t0=Date.now();
-    (function f(){var p=Math.min(1,(Date.now()-t0)/700);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})();
+    (function f(){var p=Math.min(1,(Date.now()-t0)/800);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})();
   }
-  function openAdm(){$("#adm").classList.add("show");$("#alock").hidden=false;$("#astats").hidden=true;$("#akey").value="";$("#akey").focus()}
-  function closeAdm(){
-    $("#adm").classList.remove("show");admKey="";
-    $("#prekey").hidden=true;$("#prekey").textContent="";$("#precopy").hidden=true;$("#plist").hidden=true;$("#plist").innerHTML="";
-    if(location.hash==="#admin"){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
-  }
-  function loadStats(btn,label){
-    btn.disabled=true;btn.textContent="Loading...";
-    post(API_URL,{action:"stats",admin:admKey}).then(function(a){
-      if(!a||!a.ok)throw new Error("denied");
-      var vals={created:a.created,active:a.active,expired:a.expired,resets:a.resets,bound:a.bound,blocked:a.blocked,premium:a.premium,premiumBound:a.premiumBound};
-      document.querySelectorAll("#astats [data-k]").forEach(function(el){countUp(el,vals[el.dataset.k])});
-      $("#alock").hidden=true;$("#astats").hidden=false;
-    }).catch(function(){admKey="";toast("Wrong key or server error")})
-      .finally(function(){btn.disabled=false;btn.textContent=label});
-  }
-  $("#ago").onclick=function(){
-    var v=$("#akey").value;if(!v)return;
-    admKey=v;$("#akey").value="";loadStats($("#ago"),"Unlock");
-  };
-  $("#akey").addEventListener("keydown",function(e){if(e.key==="Enter")$("#ago").click()});
-  $("#aref").onclick=function(){loadStats($("#aref"),"Refresh")};
-  // Premium keys: create, list, extend, unbind, delete (all checked by the server with the admin key)
   function copyText(v,msg){
     var done=function(){toast(msg||"Copied")};
     if(navigator.clipboard){navigator.clipboard.writeText(v).then(done,function(){fallback(v);done()})}
     else{fallback(v);done()}
   }
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function mini(t,fn,cls){var b=el("button","apmini"+(cls?" "+cls:""),t);b.onclick=fn;return b}
+  function rnd(n){var a="abcdefghijklmnopqrstuvwxyz0123456789",o="";for(var i=0;i<n;i++)o+=a.charAt(Math.floor(Math.random()*a.length));return o}
   function fmtLeft(ms){
-    var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+    var d=Math.floor(ms/DAY),h=Math.floor(ms%DAY/36e5),m=Math.floor(ms%36e5/6e4);
     return d>0?d+"d "+h+"h":h>0?h+"h "+m+"m":m+"m";
   }
-  function durText(ms){
-    var d=ms/864e5;
-    return d>=1?(Math.round(d*10)/10)+" days":(Math.round(ms/36e5*10)/10)+" hours";
-  }
-  function premInfo(k){
+  function durText(ms){var d=ms/DAY;return d>=1?(Math.round(d*10)/10)+" days":(Math.round(ms/36e5*10)/10)+" hours"}
+  function timeInfo(k){
     if(k.exp>=9e12&&!k.dur)return "Lifetime";
     if(!k.userId&&k.dur)return durText(k.dur)+" after first use";
     if(k.exp<=Date.now())return "Expired";
     return "Expires in "+fmtLeft(k.exp-Date.now());
   }
-  function premAct(body,okMsg){
-    post(API_URL,Object.assign({admin:admKey},body)).then(function(d){
-      if(!d||!d.ok)throw new Error("fail");
-      toast(okMsg);loadPrem();loadStats($("#aref"),"Refresh");
+  function keyCard(box,key,note){
+    box.innerHTML="";
+    box.appendChild(el("div","apkey",key));
+    var n=el("div","apnote");
+    n.appendChild(el("span",note?"apbadge":null,note||""));
+    n.appendChild(mini("Copy",function(){copyText(key,"Key copied")}));
+    box.appendChild(n);
+  }
+
+  var apEl=$("#ap"),apWrap=$("#apwrap");
+  function apOpen(){
+    apEl.classList.add("show");apWrap.classList.remove("on");
+    $("#aplock").hidden=false;$("#apmain").hidden=true;$("#apsub").textContent="Locked";
+    $("#aperr").textContent="";$("#akey").value="";
+    setTimeout(function(){$("#akey").focus()},60);
+  }
+  function apClose(){
+    apEl.classList.remove("show");admKey="";
+    ["premres","plist","luckyres","bulkres","inspres"].forEach(function(i){$("#"+i).innerHTML=""});
+    if(location.hash.toLowerCase()==="#"+ROUTE){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+  }
+  function tabTo(t){
+    $("#aptind").style.transform="translateX("+(TABS.indexOf(t)*100)+"%)";
+    document.querySelectorAll("#aptabs button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});
+    document.querySelectorAll(".appane").forEach(function(p){p.classList.toggle("show",p.dataset.p===t)});
+    if(t==="prem")loadPrem();
+  }
+  function applyStats(a){
+    document.querySelectorAll("#apmain [data-k]").forEach(function(e){countUp(e,a[e.dataset.k])});
+  }
+  function loadStats(){
+    var b=$("#aref");b.disabled=true;b.textContent="Loading...";
+    adm({action:"stats"}).then(function(a){if(!a||!a.ok)throw new Error("x");applyStats(a)})
+      .catch(function(){toast("Could not load the numbers")}).finally(function(){b.disabled=false;b.textContent="Refresh"});
+  }
+  function statsQuiet(){adm({action:"stats"}).then(function(a){if(a&&a.ok)applyStats(a)}).catch(function(){})}
+
+  function unlock(){
+    var v=$("#akey").value;if(!v)return;
+    admKey=v;$("#akey").value="";
+    var b=$("#ago");b.disabled=true;b.textContent="Checking...";
+    adm({action:"stats"}).then(function(a){
+      if(!a||!a.ok){var e=new Error("no");e.res=a;throw e}
+      $("#aplock").hidden=true;$("#apmain").hidden=false;apWrap.classList.add("on");
+      $("#apsub").textContent="Connected";applyStats(a);tabTo("over");
+    }).catch(function(e){
+      admKey="";var r=e&&e.res;
+      $("#aperr").textContent=r&&r.error==="locked"?"Too many tries. Wait "+(r.wait||60)+" seconds and try again":r&&r.error==="denied"?"Wrong key":"Could not reach the server. Try again";
+      var bx=$("#apbox");bx.classList.remove("bad");void bx.offsetWidth;bx.classList.add("bad");
+    }).finally(function(){b.disabled=false;b.textContent="Unlock"});
+  }
+
+  // Premium tab: create + list
+  function loadPrem(){
+    adm({action:"premium_list"}).then(function(d){
+      if(!d||!d.ok)throw new Error("x");
+      var box=$("#plist");box.innerHTML="";
+      if(!d.keys.length){box.appendChild(el("div","apempty","No premium keys yet"));return}
+      d.keys.forEach(function(k,i){
+        var row=el("div","apk");row.style.animationDelay=(i*40)+"ms";
+        row.appendChild(el("code",null,k.key));
+        row.appendChild(el("div","pm",(k.userId?"Used by "+(k.username||"unknown")+" ("+k.userId+")":"Not used yet")+" \u00b7 "+timeInfo(k)));
+        var a=el("div","pa");
+        a.appendChild(mini("Copy",function(){copyText(k.key,"Premium key copied")}));
+        a.appendChild(mini("Add time",function(){addTime(k.key,loadPrem)}));
+        if(k.userId)a.appendChild(mini("Unbind",function(){if(confirm("Free this key so another account can use it?"))act({action:"premium_unbind",key:k.key},"Key unbound",loadPrem)}));
+        a.appendChild(mini("Delete",function(){if(confirm("Delete this premium key? It stops working right away."))act({action:"premium_delete",key:k.key},"Key deleted",loadPrem)},"dn"));
+        row.appendChild(a);box.appendChild(row);
+      });
+    }).catch(function(){toast("Could not load the premium keys")});
+  }
+  function act(body,okMsg,after){
+    adm(body).then(function(d){
+      if(!d||!d.ok)throw new Error("x");
+      toast(okMsg);statsQuiet();if(after)after();
     }).catch(function(){toast("That did not work")});
   }
-  function loadPrem(){
-    var b=$("#alist");b.disabled=true;b.textContent="Loading...";
-    post(API_URL,{action:"premium_list",admin:admKey}).then(function(d){
-      if(!d||!d.ok)throw new Error("denied");
-      var box=$("#plist");box.innerHTML="";
-      if(!d.keys.length){var e=document.createElement("div");e.className="pe";e.textContent="No premium keys yet";box.appendChild(e)}
-      d.keys.forEach(function(k){
-        var row=document.createElement("div");row.className="pk";
-        var c=document.createElement("code");c.textContent=k.key;
-        var m=document.createElement("div");m.className="pm";
-        m.textContent=(k.userId?"Used by "+(k.username||"unknown")+" ("+k.userId+")":"Not used yet")+" \u00b7 "+premInfo(k);
-        var a=document.createElement("div");a.className="pa";
-        function btn(t,fn,cls){var x=document.createElement("button");x.textContent=t;if(cls)x.className=cls;x.onclick=fn;a.appendChild(x)}
-        btn("Copy",function(){copyText(k.key,"Premium key copied")});
-        btn("Add time",function(){
-          var v=prompt("Add how many days? Type 0 for lifetime","7");if(v===null)return;
-          var n=parseFloat(v);if(isNaN(n)||n<0){toast("Enter a valid number");return}
-          premAct(n===0?{action:"premium_extend",key:k.key,unit:"lifetime"}:{action:"premium_extend",key:k.key,amount:n,unit:"days"},"Time added");
-        });
-        if(k.userId)btn("Unbind",function(){if(confirm("Free this key so another account can use it?"))premAct({action:"premium_unbind",key:k.key},"Key unbound")});
-        btn("Delete",function(){if(confirm("Delete this premium key? It stops working right away."))premAct({action:"premium_delete",key:k.key},"Key deleted")},"dn");
-        row.appendChild(c);row.appendChild(m);row.appendChild(a);box.appendChild(row);
-      });
-      box.hidden=false;
-    }).catch(function(){toast("Could not load the premium keys")}).finally(function(){b.disabled=false;b.textContent="Show premium keys"});
+  function addTime(key,after){
+    var v=prompt("Add how many days? Type 0 for lifetime","7");if(v===null)return;
+    var n=parseFloat(v);if(isNaN(n)||n<0){toast("Enter a valid number");return}
+    act(n===0?{action:"premium_extend",key:key,unit:"lifetime"}:{action:"premium_extend",key:key,amount:n,unit:"days"},"Time added",after);
   }
-  $("#alist").onclick=loadPrem;
+  function formBody(){return {amount:parseFloat($("#pamt").value),unit:$("#punit").value,start:$("#pstart").value}}
+  function formOk(){var f=formBody();if(f.unit!=="lifetime"&&!(f.amount>0)){toast("Enter a valid time");return false}return true}
   $("#punit").onchange=function(){var l=this.value==="lifetime";$("#pamt").disabled=l;$("#pstart").disabled=l};
   $("#apre").onclick=function(){
-    var unit=$("#punit").value,amt=parseFloat($("#pamt").value);
-    if(unit!=="lifetime"&&!(amt>0)){toast("Enter a valid time");return}
+    if(!formOk())return;
     var b=$("#apre");b.disabled=true;b.textContent="Creating...";
-    post(API_URL,{action:"premium",admin:admKey,amount:amt,unit:unit,start:$("#pstart").value}).then(function(d){
-      if(!d||!d.ok||!d.key)throw new Error("fail");
-      var k=$("#prekey");k.textContent=d.key;k.hidden=false;$("#precopy").hidden=false;
-      toast("Premium key created");loadStats($("#aref"),"Refresh");
-      if(!$("#plist").hidden)loadPrem();
+    adm(Object.assign({action:"premium"},formBody())).then(function(d){
+      if(!d||!d.ok||!d.key)throw new Error("x");
+      var f=formBody();keyCard($("#premres"),d.key,f.unit==="lifetime"?"Lifetime":f.amount+" "+f.unit);
+      toast("Premium key created");statsQuiet();loadPrem();
     }).catch(function(){toast("Could not create the key")}).finally(function(){b.disabled=false;b.textContent="Create Premium key"});
   };
-  $("#precopy").onclick=function(){var v=$("#prekey").textContent;if(v)copyText(v,"Premium key copied")};
-  $("#aclose").onclick=closeAdm;
-  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("#adm").classList.contains("show"))closeAdm()});
-  function chkHash(){if(location.hash==="#admin")openAdm()}
+  $("#alist").onclick=loadPrem;
+
+  // Tools tab: Lucky Key, Bulk Create, Inspect Key
+  $("#lucky").onclick=function(){
+    var b=$("#lucky"),out=$("#luckyres");
+    var days=[1,2,3,5,7,10,14,21,30][Math.floor(Math.random()*9)];
+    b.disabled=true;b.textContent="Spinning...";
+    out.innerHTML="";var slot=el("div","apkey spin","");out.appendChild(slot);
+    var t=setInterval(function(){slot.textContent="YHPremium="+rnd(20)},60);
+    var wait=new Promise(function(r){setTimeout(r,1600)});
+    Promise.all([adm({action:"premium",amount:days,unit:"days",start:"first_use"}),wait]).then(function(x){
+      clearInterval(t);var d=x[0];if(!d||!d.ok||!d.key)throw new Error("x");
+      keyCard(out,d.key,"You won "+days+(days===1?" day":" days")+"!");
+      toast("Lucky key created");statsQuiet();
+    }).catch(function(){clearInterval(t);out.innerHTML="";toast("Could not create the key")})
+      .finally(function(){b.disabled=false;b.textContent="Spin again"});
+  };
+  $("#bulk").onclick=function(){
+    if(!formOk())return;
+    var b=$("#bulk"),out=$("#bulkres");b.disabled=true;b.textContent="Creating...";
+    adm(Object.assign({action:"premium_bulk",count:parseInt($("#bcount").value,10)},formBody())).then(function(d){
+      if(!d||!d.ok||!d.keys)throw new Error("x");
+      out.innerHTML="";
+      var ta=el("textarea","apin");ta.readOnly=true;ta.value=d.keys.join("\n");out.appendChild(ta);
+      var n=el("div","apnote");n.appendChild(el("span","apbadge",d.keys.length+" keys"));
+      n.appendChild(mini("Copy all",function(){copyText(ta.value,"All keys copied")}));out.appendChild(n);
+      toast(d.keys.length+" keys created");statsQuiet();
+    }).catch(function(){toast("Could not create the keys")}).finally(function(){b.disabled=false;b.textContent="Create keys"});
+  };
+  function inspect(){
+    var key=$("#inspin").value.trim();if(!key)return;
+    var b=$("#insp"),out=$("#inspres");b.disabled=true;b.textContent="Checking...";
+    adm({action:"keyinfo",key:key}).then(function(d){
+      out.innerHTML="";
+      if(!d||!d.ok){out.appendChild(el("div","apempty",d&&d.error==="not_found"?"Key not found":"That is not a valid key"));return}
+      var box=el("div","apinfo");
+      function row(l,v,c){var r=el("div");r.appendChild(el("span",null,l));r.appendChild(el("b",c,v));box.appendChild(r)}
+      row("Type",d.type==="premium"?"Premium":"Free");
+      row("Status",d.valid?"Active":(d.status==="revoked"?"Revoked":"Ended"),d.valid?"ok":"no");
+      row("Owner",d.userId?(d.username||"unknown")+" ("+d.userId+")":"Not used yet");
+      row("Script",d.script||(d.scope==="all"?"Any":d.scope));
+      row("Time",d.type==="premium"?timeInfo(d):(d.exp>Date.now()?"Expires in "+fmtLeft(d.exp-Date.now()):"Expired"));
+      out.appendChild(box);
+      var a=el("div","apacts");
+      a.appendChild(mini("Copy",function(){copyText(d.key,"Key copied")}));
+      if(d.type==="premium"){
+        a.appendChild(mini("Add time",function(){addTime(d.key,inspect)}));
+        if(d.userId)a.appendChild(mini("Unbind",function(){if(confirm("Free this key so another account can use it?"))act({action:"premium_unbind",key:d.key},"Key unbound",inspect)}));
+        a.appendChild(mini("Delete",function(){if(confirm("Delete this premium key?"))act({action:"premium_delete",key:d.key},"Key deleted",function(){out.innerHTML=""})},"dn"));
+      }else if(d.status!=="revoked"){
+        a.appendChild(mini("Revoke",function(){if(confirm("Cancel this key right now?"))act({action:"key_revoke",key:d.key},"Key revoked",inspect)},"dn"));
+      }
+      out.appendChild(a);
+    }).catch(function(){toast("Could not check the key")}).finally(function(){b.disabled=false;b.textContent="Check key"});
+  }
+  $("#insp").onclick=inspect;
+  $("#inspin").addEventListener("keydown",function(e){if(e.key==="Enter")inspect()});
+
+  $("#aref").onclick=loadStats;
+  $("#ago").onclick=unlock;
+  $("#akey").addEventListener("keydown",function(e){if(e.key==="Enter")unlock()});
+  $("#apclose").onclick=apClose;
+  document.querySelectorAll("#aptabs button").forEach(function(b){b.onclick=function(){tabTo(b.dataset.t)}});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&apEl.classList.contains("show"))apClose()});
+  function chkHash(){if(location.hash.toLowerCase()==="#"+ROUTE)apOpen()}
   window.addEventListener("hashchange",chkHash);chkHash();
 
   // One-time notice: text comes from notice.json, shown again only when the text changes
